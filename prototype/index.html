@@ -1,8 +1,25 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KinNai MVP1 Prototype</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="KinNai ช่วยกลุ่มตัดสินใจเรื่องกินให้เร็วและง่าย (ต้นแบบ)">
+<meta name="theme-color" content="#e64b35">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KinNai">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<script>
+window.__KINNAI_PWA=true;
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){window.__KINNAI_SW='registered';window.dispatchEvent(new Event('kinnai-sw'))},function(){window.__KINNAI_SW='failed';window.dispatchEvent(new Event('kinnai-sw'))})})}
+else{window.__KINNAI_SW='not supported'}
+</script>
+</head><body>
 <style>
 /* Layout: phone-sized app on the left, founder review console on the right; stacks to one column on narrow screens. */
 :root{
@@ -138,13 +155,22 @@ h3{font-size:15px;margin:0;line-height:1.4}
 .ktab small{color:var(--muted);font-size:11.5px}
 .povbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--mango-soft);color:var(--mango-text);border-radius:10px;padding:6px 10px;font-size:11.5px}
 .sp{height:2px}
+.how{margin:0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+/* installed / phone: show only the app, full screen */
+body.appmode .head,body.appmode .console{display:none}
+body.appmode .wrap{padding-block:0;padding-left:0;padding-right:0;max-width:none;gap:0}
+body.appmode .cols{display:block}
+body.appmode .phone{position:static;border:0;border-radius:0;height:100vh;height:100dvh;max-width:none;width:100%;margin:0}
+body.appmode .appbar{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+body.appmode .tabbar{padding-bottom:env(safe-area-inset-bottom,0px)}
+body.appmode .screen{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 </style>
 
 <div class="wrap">
   <header class="head">
     <div>
       <h1><span>KinNai</span> MVP1 Prototype</h1>
-      <p>ต้นแบบคลิกได้ปรับตาม D-016 ถึง D-023: Kampai เป็นแท็บแรก ผู้ร่วมกลุ่มโหวตโดยไม่ต้อง login ขอ login หลังตัดสินใจและข้ามได้ ใช้ข้อมูลจำลองทั้งหมดและชุดสีเดิมของแอป</p>
+      <p>ต้นแบบคลิกได้ ติดตั้งลงมือถือได้แบบ PWA (D-024) ปรับตาม D-016 ถึง D-023: Kampai เป็นแท็บแรก ผู้ร่วมกลุ่มโหวตโดยไม่ต้อง login ขอ login หลังตัดสินใจและข้ามได้ ใช้ข้อมูลจำลองทั้งหมดและชุดสีเดิมของแอป</p>
     </div>
     <span class="badge">ข้อมูลจำลอง · ยังไม่ใช่ระบบจริง</span>
   </header>
@@ -179,15 +205,23 @@ var R=[
 {id:15,th:'โพเกะแอนด์เกรน',en:'Poke & Grain',c:'healthy',p:290,d:1.1,s:4.4}
 ];
 var FRIENDS=[{n:'มิ้นท์',en:'Mint',likes:['jp','noodle']},{n:'ต้น',en:'Ton',likes:['isan','rice']},{n:'เบส',en:'Best',likes:['noodle','rice']},{n:'ฟ้า',en:'Fah',likes:[],silent:true},{n:'อ้อม',en:'Aom',likes:[],ghost:true}];
-var REQ=[['GRP-002','Kampai: สร้างกลุ่ม แชร์ลิงก์ โหวต สรุป'],['GRP-003','ผู้ร่วมกลุ่มโหวตโดยไม่ต้อง login'],['GRP-004','การ์ดสรุป แชร์ และปุ่มจัดนัดของคุณเอง'],['GRP-005','เวลาปิดโหวต และเสมอที่ผู้จัดไม่เลือกใน 5 นาที'],['ANL-002','ตัวชี้วัด K จาก event (ดูแผง K)'],['AUTH-001','ขอ login หลังตัดสินใจ ข้ามได้ และเชื่อมบัญชี'],['SOLO-001','Solo: เลือกงบ ประเภทอาหาร และระยะ'],['SOLO-002','แนะนำไม่เกิน 3 ร้านพร้อมเหตุผล'],['SOLO-003','ยืนยันการตัดสินใจและ Time to Yes'],['SOLO-004','เปิดแผนที่นำทางภายนอก'],['SOLO-005','ให้ feedback และจำความชอบ']];
+var REQ=[['GRP-002','Kampai: สร้างกลุ่ม แชร์ลิงก์ โหวต สรุป'],['GRP-003','ผู้ร่วมกลุ่มโหวตโดยไม่ต้อง login'],['GRP-004','การ์ดสรุป แชร์ และปุ่มจัดนัดของคุณเอง'],['GRP-005','เวลาปิดโหวต และเสมอที่ผู้จัดไม่เลือกใน 5 นาที'],['ANL-002','ตัวชี้วัด K จาก event (ดูแผง K)'],['AUTH-001','ขอ login หลังตัดสินใจ ข้ามได้ และเชื่อมบัญชี'],['SOLO-001','Solo: เลือกงบ ประเภทอาหาร และระยะ'],['SOLO-002','แนะนำไม่เกิน 3 ร้านพร้อมเหตุผล'],['SOLO-003','ยืนยันการตัดสินใจและ Time to Yes'],['SOLO-004','เปิดแผนที่นำทางภายนอก'],['SOLO-005','ให้ feedback และจำความชอบ'],['PWA-001','ติดตั้งลงมือถือและเปิดแบบแอป (ต้องโฮสต์ HTTPS)']];
 var PROV={apple:'Apple',google:'Google'};
 var KEY='kinnai_proto_v3';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
-var P=Object.assign({lang:'th',auth:null,authDismissedAt:null,bud:'b2',cui:'any',rad:2,liked:[],disliked:[],hist:[],groups:[]},load());
+var P=Object.assign({lang:'th',auth:null,authDismissedAt:null,installDismissed:false,bud:'b2',cui:'any',rad:2,liked:[],disliked:[],hist:[],groups:[]},load());
 var S={tab:'kampai',screen:'home',scenario:'normal',loc:'granted',inApp:false,pov:false,area:null,t0:null,tc:null,decision:null,list:[],seen:[],note:null,fb:null,fbr:null,sid:0,confirmDel:false,offer:{step:null,msg:null},offerKey:null,meOffer:false,fromPov:false};
 var M={groups:0,opened:0,joined:0,newOrg:0,cta:0};
 var DAY7=7*24*3600*1000,FIVE=5*60*1000;
+/* ---------- PWA: install to phone ---------- */
+var q=new URLSearchParams(location.search);
+var IN={deferred:null,installed:false,logged:false};
+function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function realInApp(){return /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent)}
+function pwaOn(){return !!window.__KINNAI_PWA}
+function setMode(){var app=!S.review&&(isStandalone()||q.get('app')==='1'||innerWidth<=600);document.body.classList.toggle('appmode',app)}
 var K=newK(),PV=null;
 var cov={},log=[],T0=Date.now();
 function newK(){return {step:0,name:'มื้อเที่ยงทีม Product',bud:P.bud,area:'asok',opened:0,joined:0,answered:0,my:[P.cui==='any'?'noodle':P.cui],short:[],votes:{},mine:null,t0:null,tc0:null,tty:null,e2e:null,winner:null,tie:false,tied:[],noResult:false,dlWarn:false,deadline:null,tieDeadline:null,abst:0,run:Date.now()+Math.random(),copy:null,src:S&&S.fromPov?'g_pov':null,remind:false}}
@@ -301,6 +335,19 @@ function vDone(){
   h+='<button class="link" data-act="dup" style="align-self:center">'+L('จำลองการกดยืนยันซ้ำ','Simulate a duplicate confirm')+'</button>';
   return h}
 function memberRow(f,joined){return '<div class="member"><div class="av">'+esc(nm({th:f.n,en:f.en}).charAt(0))+'</div><span>'+esc(nm({th:f.n,en:f.en}))+'</span>'+(f.ghost?'<span class="badge">'+L('เปิดลิงก์แล้ว ยังไม่เข้าร่วม','Opened, not joined')+'</span>':f.silent?'<span class="badge">'+L('เข้าร่วมแล้ว ยังไม่ตอบ','Joined, no reply')+'</span>':'<span class="meta">'+f.likes.map(function(c){return cu(c).e}).join(' ')+'</span>')+'</div>'}
+function vOffline(){return navigator.onLine===false?'<div class="notice">'+L('ออฟไลน์อยู่ ใช้ต้นแบบต่อได้ แต่ปุ่มแผนที่ต้องใช้อินเทอร์เน็ต','You are offline. The prototype still works; map links need internet.')+'</div>':''}
+function vInstall(dismissible){
+  if(!pwaOn()||isStandalone()||IN.installed)return '';
+  if(dismissible&&P.installDismissed)return '';
+  var inApp=S.inApp||realInApp();
+  if(!IN.logged){IN.logged=true;ev('install_card_shown',{ios:isIOS(),can_prompt:!!IN.deferred,in_app_browser:inApp})}
+  var h='<div class="card"><h3>'+L('ติดตั้ง KinNai บนมือถือ','Install KinNai on your phone')+'</h3><p class="sub">'+L('เปิดจากหน้าจอหลักได้เหมือนแอป ไม่ต้องผ่าน App Store หรือ Google Play','Open it from your home screen like an app. No App Store or Google Play.')+'</p>';
+  if(inApp)h+='<div class="notice">'+L('เปิดลิงก์นี้ใน Safari หรือ Chrome ก่อน จึงติดตั้งได้ (แอปแชตอย่าง LINE ติดตั้งไม่ได้)','Open this link in Safari or Chrome first. Chat apps such as LINE cannot install it.')+'</div>';
+  else if(IN.deferred)h+='<button class="btn" data-act="install">'+L('ติดตั้งแอป','Install app')+'</button>';
+  else if(isIOS())h+='<ol class="how"><li>'+L('แตะปุ่มแชร์ ⬆︎ ที่แถบของ Safari','Tap the Share button ⬆︎ in Safari')+'</li><li>'+L('เลือก "เพิ่มลงหน้าจอโฮม"','Choose "Add to Home Screen"')+'</li><li>'+L('แตะ "เพิ่ม"','Tap "Add"')+'</li></ol>';
+  else h+='<ol class="how"><li>'+L('เปิดเมนู ⋮ ของ Chrome','Open the Chrome ⋮ menu')+'</li><li>'+L('เลือก "ติดตั้งแอป" หรือ "เพิ่มไปยังหน้าจอหลัก"','Choose "Install app" or "Add to Home screen"')+'</li></ol>';
+  if(dismissible)h+='<button class="link" data-act="instlater" style="align-self:center">'+L('ไว้ทีหลัง','Not now')+'</button>';
+  return h+'</div>'}
 function vKampai(){
   var names=[L('สร้าง','Create'),L('ชวน','Invite'),L('โหวต','Vote'),L('ยืนยัน','Confirm')],st=Math.min(K.step,3);
   var h='<div class="row split"><h2>Kampai</h2><span class="badge">'+L('ต้นแบบ · เพื่อนจำลอง','Prototype · simulated friends')+'</span></div>';
@@ -312,6 +359,7 @@ function vKampai(){
     h+='<div class="field"><span class="label">'+L('งบต่อคน (เพดาน)','Budget per person (cap)')+'</span>'+chips('kbud',BUD,K.bud)+'</div>';
     h+='<div class="field"><span class="label">'+L('ย่านที่นัด','Area')+'</span>'+chips('karea',AREAS,K.area)+'</div>';
     h+='<button class="btn" data-act="kcreate">'+L('สร้างกลุ่ม','Create group')+'</button>';
+    h+=vInstall(true);
   }else if(K.step===1){
     h+='<div class="card"><span class="label">'+L('ลิงก์ชวนเพื่อน (ตัวอย่าง ใช้งานจริงไม่ได้ หมดอายุใน 24 ชั่วโมง)','Invite link (example, not live, expires in 24 hours)')+'</span><b style="word-break:break-all">kinnai.example/k/7QF2</b><div class="row"><button class="btn small ghost" data-act="kcopy">'+L('คัดลอกลิงก์','Copy link')+'</button><button class="btn small ghost" data-act="kshare">'+L('แชร์เข้าแชต','Share to chat')+'</button><button class="btn small ghost" data-act="povstart">'+L('ลองเปิดลิงก์เป็นเพื่อน','Open as a friend')+'</button></div>'+(K.copy?'<span class="sub">'+K.copy+'</span>':'')+'</div>';
     if(S.inApp)h+='<div class="notice">'+L('คุณเปิดจากแอปแชต เพื่อนที่เปิดลิงก์ในแอปแชตโหวตได้ครบโดยไม่ต้อง login','You are inside a chat app. Friends opening the link there can vote without signing in.')+'</div>';
@@ -379,14 +427,15 @@ function vAccounts(){
   h+='</div>'+(ids.length===1?'<p class="sub">'+L('เชื่อมอีกช่องทางไว้ เผื่อเปลี่ยนเครื่องข้ามค่าย ต้องเหลืออย่างน้อย 1 ช่องทางเสมอ','Link the other one in case you switch platforms. At least one must stay linked.')+'</p>':'')+'<button class="link" data-act="signout" style="align-self:flex-start">'+L('ออกจากระบบ','Sign out')+'</button></div>';
   return h}
 function vMe(){
-  var h='<h2>'+L('ของฉัน','Me')+'</h2>'+vAccounts();
+  var h='<h2>'+L('ของฉัน','Me')+'</h2>'+vAccounts()+vInstall(false);
   h+='<div class="card"><h3>'+L('ความชอบที่จำไว้','Saved preferences')+'</h3><div><div class="kv"><span>'+L('งบที่ใช้บ่อย','Usual budget')+'</span><span>'+nm(by(BUD,P.bud))+'</span></div><div class="kv"><span>'+L('แนวอาหาร','Cuisine')+'</span><span>'+nm(cu(P.cui))+'</span></div><div class="kv"><span>'+L('ระยะ','Distance')+'</span><span>'+P.rad+L(' กม.',' km')+'</span></div><div class="kv"><span>'+L('ร้านที่ถูกใจ','Liked')+'</span><span>'+(P.liked.map(function(i){return esc(nm(by(R,i)))}).join(', ')||'-')+'</span></div><div class="kv"><span>'+L('ร้านที่ไม่แนะนำอีก','Hidden')+'</span><span>'+(P.disliked.map(function(i){return esc(nm(by(R,i)))}).join(', ')||'-')+'</span></div></div></div>';
   h+='<div class="card"><h3>'+L('กลุ่มที่เคยจัด','Groups you organized')+'</h3>'+(P.groups.length?'<div>'+P.groups.slice(0,5).map(function(x){return '<div class="kv"><span>'+esc(x.name)+' → '+esc(nm(by(R,x.rid)))+'</span><span class="meta">'+mmss(x.tty)+'</span></div>'}).join('')+'</div>':'<p class="sub">'+L('ยังไม่มีกลุ่มที่ตัดสินใจแล้ว เริ่มได้ที่แท็บ Kampai','No decided groups yet. Start from the Kampai tab.')+'</p>')+'</div>';
   h+='<div class="card"><h3>'+L('มื้อล่าสุด (Solo)','Recent solo decisions')+'</h3>'+(P.hist.length?'<div>'+P.hist.slice(0,5).map(function(x){return '<div class="kv"><span>'+esc(nm(by(R,x.rid)))+'</span><span class="meta">'+fmt(x.tty)+L(' วิ',' s')+'</span></div>'}).join('')+'</div>':'<p class="sub">'+L('ยังไม่มีมื้อที่ยืนยัน','No confirmed meals yet.')+'</p>')+'</div>';
   h+='<div class="card"><h3>'+L('ข้อมูลและความเป็นส่วนตัว','Data and privacy')+'</h3><p class="sub">'+L('ต้นแบบนี้เก็บความชอบและประวัติไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ได้ส่งตำแหน่งจริงออกไป','This prototype keeps preferences and history in this browser only. No real location is sent.')+'</p>'+(S.confirmDel?'<div class="notice coral">'+L('ลบบัญชี ความชอบ และประวัติทั้งหมด กู้คืนไม่ได้','This deletes your account, preferences and history for good.')+'<div class="row" style="margin-top:8px"><button class="btn small" data-act="del2">'+L('ลบเลย','Delete')+'</button><button class="btn small ghost" data-act="del0">'+L('ยกเลิก','Cancel')+'</button></div></div>':'<button class="btn ghost" data-act="del1">'+L('ลบบัญชีและข้อมูล','Delete account and data')+'</button>')+'</div>';
+  h+='<div class="card"><h3>'+L('สำหรับผู้พัฒนา','For developers')+'</h3><button class="btn ghost" data-act="togconsole">'+L('แสดง/ซ่อนแผงทบทวน','Show/hide review console')+'</button></div>';
   return h}
 function renderApp(){
-  var body=S.pov?vPov():S.tab==='kampai'?vKampai():S.tab==='me'?vMe():S.screen==='loading'?vLoading():S.screen==='error'?vError():S.screen==='results'?vResults():S.screen==='done'?vDone():vHome();
+  var body=vOffline()+(S.pov?vPov():S.tab==='kampai'?vKampai():S.tab==='me'?vMe():S.screen==='loading'?vLoading():S.screen==='error'?vError():S.screen==='results'?vResults():S.screen==='done'?vDone():vHome());
   var tabs=[['kampai','🥂','Kampai'],['solo','🍜',L('กินไหน','Eat')],['me','👤',L('ฉัน','Me')]];
   var el=document.getElementById('phone'),sc=el.querySelector('.screen'),top=sc?sc.scrollTop:0,key=(S.pov?'p'+PV.step:S.tab+S.screen+K.step+(K.noResult?'n':'')+(S.offer.step||'')+(S.inApp?'i':''));
   var act=document.activeElement,keepId=act&&act.id&&(act.id==='kname'||act.id==='pnick')?act.id:null,keepVal=keepId?act.value:null,keepPos=keepId?act.selectionStart:null;
@@ -399,10 +448,13 @@ function seg(act,items,cur){return '<div class="chips">'+items.map(function(it){
 function kPanel(){
   var I=ratio(M.opened,M.groups),A=ratio(M.joined,M.opened),H=ratio(M.newOrg,M.joined),Kv=(I!==null&&A!==null&&H!==null)?I*A*H:null;
   return '<section class="panel"><h3>ตัวชี้วัด K = I × A × H (ตัวอย่างจาก session นี้)</h3><div class="ktab"><div><b>'+M.groups+'</b><small>กลุ่มที่เริ่ม</small></div><div><b>'+M.opened+'</b><small>เปิดลิงก์ (ไม่ซ้ำ)</small></div><div><b>'+M.joined+'</b><small>เข้าร่วม</small></div><div><b>'+M.newOrg+'</b><small>ผู้จัดใหม่</small></div></div><div class="ktab"><div><b>'+f2(I)+'</b><small>I เปิดลิงก์ต่อกลุ่ม</small></div><div><b>'+f2(A)+'</b><small>A เข้าร่วม ÷ เปิด</small></div><div><b>'+f2(H)+'</b><small>H ผู้จัดใหม่ ÷ เข้าร่วม</small></div><div><b>'+f2(Kv)+'</b><small>K (เป้า ≥ 1.2)</small></div></div><p class="hint">ข้อมูลจำลองเพื่อดูวิธีคำนวณ ไม่ใช่ผลวัด จริงต้องใช้หลายกลุ่ม หลายเครือข่ายที่ไม่ทับซ้อน พร้อมช่วงความเชื่อมั่นและ saturation (ANALYTICS_PLAN §3) กดปุ่ม "จัดนัดของคุณเอง" ในมุมมองเพื่อนเพื่อให้เกิดผู้จัดใหม่</p></section>'}
+function pwaPanel(){
+  var sw=window.__KINNAI_SW||(pwaOn()?'กำลังลงทะเบียน':'ไม่ได้เปิด (ไฟล์นี้ไม่ได้โฮสต์เป็น PWA)');
+  return '<section class="panel"><h3>สถานะ PWA (ติดตั้งลงมือถือ)</h3><ul class="plain"><li>โหมด: '+(isStandalone()?'แอปที่ติดตั้งแล้ว (standalone)':'เบราว์เซอร์')+'</li><li>Service worker: '+sw+'</li><li>ปุ่มติดตั้งอัตโนมัติ: '+(IN.deferred?'พร้อม (Android/Chrome)':'ไม่พร้อม (iOS ใช้เมนูแชร์ หรือเบราว์เซอร์ไม่รองรับ)')+'</li><li>ออนไลน์: '+(navigator.onLine?'ใช่':'ไม่')+'</li></ul><p class="hint">ติดตั้งได้เมื่อโฮสต์บน HTTPS เท่านั้น ดู prototype/DEPLOY.md บน iPhone ข้อมูลในแอปที่ติดตั้งแยกจาก Safari</p></section>'}
 function renderConsole(){
   var h='<section class="panel"><h3>Time to Yes</h3><div class="meters"><div class="meter"><small>Kampai (เริ่มที่ "เริ่มโหวต") · เป้า ≤ 5 นาที</small><div class="num" id="grpT">0:00</div><div class="bar green"><b id="grpB" style="width:0"></b></div><small id="grpE">นับจากสร้างกลุ่ม: 0:00</small></div><div class="meter"><small>Solo · เป้า ≤ 30 วินาที (รอง)</small><div class="num" id="soloT">0.0 วิ</div><div class="bar green"><b id="soloB" style="width:0"></b></div></div></div><p class="hint">Group TTY เริ่มเมื่อผู้จัดกด "เริ่มโหวต" และมีตัวนับเวลารวมจากการสร้างกลุ่มเป็น guardrail (A-012) Solo เริ่มเมื่อกำหนดเงื่อนไขเสร็จ การขอ login เกิดหลังตัดสินใจจึงไม่อยู่ในเวลา ค่าที่ได้จากข้อมูลจำลองไม่ใช่หลักฐานยืนยันเป้า</p></section>';
   h+='<section class="panel"><h3>จำลองสถานการณ์</h3><span class="label">เปิดแอปจาก</span>'+seg('app',[['web','เบราว์เซอร์ปกติ'],['line','LINE in-app browser']],S.inApp?'line':'web')+'<span class="label">ผลการค้นหา (แท็บ กินไหน)</span>'+seg('scn',[['normal','ปกติ'],['slow','เน็ตช้า'],['few','เจอร้านเดียว'],['none','ไม่เจอร้าน'],['error','ระบบค้นหาล่ม']],S.scenario)+'<span class="label">สิทธิ์ตำแหน่ง (แท็บ กินไหน)</span>'+seg('loc',[['granted','อนุญาต'],['denied','ผู้ใช้ปฏิเสธ']],S.loc)+'<span class="label">ทางลัดเวลา (ต้นแบบเท่านั้น)</span><div class="chips"><button class="chip" data-act="povstart">ดูมุมมองเพื่อนที่เปิดลิงก์</button><button class="chip" data-act="skipvote">ข้ามเวลาโหวต 5 นาที</button><button class="chip" data-act="skiptie">ข้ามเวลารอผู้จัด 5 นาที</button><button class="chip" data-act="rstdismiss">ล้างการกด "ไว้ทีหลัง"</button></div></section>';
-  h+=kPanel();
+  h+=kPanel()+pwaPanel();
   h+='<section class="panel"><h3>Requirement ที่ลองแล้วในรอบนี้</h3><ul class="cov">'+REQ.map(function(r){return '<li class="'+(cov[r[0]]?'done':'')+'"><span class="dot"></span><code>'+r[0]+'</code><span class="t">'+r[1]+'</span></li>'}).join('')+'</ul></section>';
   h+='<section class="panel"><h3>Analytics events (จำลอง)</h3><div class="log">'+(log.length?log.map(function(e){return '<span class="d">+'+e.t+'s</span> <span class="n">'+e.n+'</span> <span class="d">'+esc(e.p)+'</span>'}).join('\n'):'<span class="d">ยังไม่มี event เริ่มใช้แอปด้านซ้ายเพื่อดู event ที่จะส่งเข้า PostHog</span>')+'</div></section>';
   h+='<div class="two"><section class="panel"><h3>Founder ตัดสินแล้ว</h3><ul class="plain"><li>Kampai-first (D-016)</li><li>ผู้ร่วมกลุ่มไม่ต้อง login ผู้จัดและ Solo ขอ login หลังตัดสินใจ ข้ามได้ (D-017)</li><li>เสมอ: ผู้จัดเลือก ถ้าไม่เลือกใน 5 นาทีกลุ่มปิดโดยไม่มีผลและโหวตใหม่ได้ (D-003, D-023)</li><li>ไม่ตอบ = งดออกเสียง (D-004)</li><li>งบเป็นเพดาน (D-002)</li><li>ถอด Plus, Kampai Premium, referral (D-018)</li><li>ใช้ชุดสีเดิมของแอป</li><li>PDPA ตามกฎหมาย (D-005)</li></ul></section><section class="panel"><h3>ยังเปิดอยู่</h3><ul class="plain"><li>Places provider: รอ API key เพื่อทดสอบข้อมูลจริง</li><li>ย่านเปิดตัว และเครือข่ายผู้ทดสอบ</li><li>Supabase region</li><li>จะขออีเมลจาก Apple/Google หรือไม่</li><li>ใช้โลโก้ K + Fork หรือโลโก้เดิม</li></ul></section><section class="panel"><h3>ไม่อยู่ในต้นแบบนี้</h3><ul class="plain"><li>ข้อมูลร้านจริง GPS จริง และ backend</li><li>ลิงก์และ realtime จริง (เพื่อนเป็นข้อมูลจำลอง)</li><li>login จริงกับ Apple และ Google</li><li>การเตือนผู้จัดนอกหน้าจอ (ไม่มี push ใน MVP1)</li><li>Intent Exchange, Workplace, การชำระเงิน</li><li>การแนะนำด้วย LLM</li></ul></section></div>';
@@ -424,7 +476,7 @@ function tick(){
   var gb=document.getElementById('grpB');gb.style.width=Math.min(100,g/3000)+'%';gb.style.background=g>300000?'var(--coral)':'';
   var ge=document.getElementById('grpE');if(ge){var e2=K.e2e!=null?K.e2e:K.tc0?now-K.tc0:0;ge.textContent='นับจากสร้างกลุ่ม: '+mmss(e2)}
   if(M.dirty){M.dirty=0;renderConsole()}}
-function render(){renderApp();renderConsole()}
+function render(){renderApp();renderConsole();setMode()}
 
 /* ---------- actions ---------- */
 function abandon(){if(S.t0&&!S.decision){ev('session_abandoned',{session:'s'+S.sid,at_screen:S.screen})}}
@@ -452,7 +504,7 @@ var A={
   fbr:function(v){S.fbr=v;ev('feedback_reason',{decision_id:S.decision.id,reason:v})},
   'new':function(){abandon();S.t0=null;S.tc=null;S.decision=null;S.list=[];S.seen=[];S.screen='home';S.fb=null},
   del1:function(){S.confirmDel=true},del0:function(){S.confirmDel=false},
-  del2:function(){try{localStorage.removeItem(KEY)}catch(e){}var lang=P.lang;P={lang:lang,auth:null,authDismissedAt:null,bud:'b2',cui:'any',rad:2,liked:[],disliked:[],hist:[],groups:[]};S.confirmDel=false;ev('account_deleted',{scope:'account,preferences,history,groups'})},
+  del2:function(){try{localStorage.removeItem(KEY)}catch(e){}var lang=P.lang;P={lang:lang,auth:null,authDismissedAt:null,installDismissed:false,bud:'b2',cui:'any',rad:2,liked:[],disliked:[],hist:[],groups:[]};S.confirmDel=false;ev('account_deleted',{scope:'account,preferences,history,groups'})},
   /* login offer */
   offerauth:function(v){S.offer={step:v,msg:null};ev('auth_method_selected',{method:v})},
   authok:function(){var m=S.offer.step;P.auth={ids:[m]};S.offer={step:null,msg:null};S.justSaved=true;S.meOffer=false;cov['AUTH-001']=1;save();ev('auth_completed',{method:m,is_new_user:true,taps:2})},
@@ -465,6 +517,9 @@ var A={
   signout:function(){P.auth=null;S.justSaved=false;save();ev('signed_out')},
   rstdismiss:function(){P.authDismissedAt=null;save()},
   scn:function(v){S.scenario=v},
+  install:function(){var d=IN.deferred;if(!d)return;d.prompt();Promise.resolve(d.userChoice).then(function(c){ev('install_prompt_result',{outcome:c&&c.outcome});if(c&&c.outcome==='accepted')cov['PWA-001']=1;IN.deferred=null;render()},function(){IN.deferred=null;render()});return false},
+  instlater:function(){P.installDismissed=true;save();ev('install_card_dismissed')},
+  togconsole:function(){S.review=!S.review},
   loc:function(v){S.loc=v;if(v==='granted')S.area=null;ev('location_permission',{status:v})},
   app:function(v){S.inApp=(v==='line');ev('sim_open_from',{in_app_browser:S.inApp})},
   /* organizer */
@@ -501,6 +556,13 @@ document.addEventListener('click',function(e){
   if(b.tagName==='A')setTimeout(render,80);else render();
 });
 document.addEventListener('input',function(e){if(e.target.id==='kname')K.name=e.target.value;if(e.target.id==='pnick'&&PV)PV.nick=e.target.value});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();IN.deferred=e;IN.logged=false;render()});
+window.addEventListener('appinstalled',function(){IN.installed=true;IN.deferred=null;cov['PWA-001']=1;ev('app_installed');render()});
+window.addEventListener('online',render);
+window.addEventListener('offline',function(){ev('went_offline');render()});
+window.addEventListener('kinnai-sw',renderConsole);
+window.addEventListener('resize',setMode);
+if(isStandalone()){cov['PWA-001']=1;ev('app_opened_standalone')}
 setInterval(tick,100);
 render();
 })();

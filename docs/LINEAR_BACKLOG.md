@@ -2,7 +2,7 @@
 
 สถานะ: **ยังไม่ได้ sync กับ Linear** session นี้ไม่มี Linear tool คอลัมน์ "Linear ID" เว้นว่างจนกว่าจะสร้าง issue จริง ไฟล์ import: `LINEAR_IMPORT.csv`
 
-ลำดับเรียงตาม dependency และความสำคัญตาม D-016 (Kampai-first) ปรับ 2026-11-26 เป็น 25 รายการ รายละเอียด AC อยู่ใน `REQUIREMENTS.md`
+ลำดับเรียงตาม dependency และความสำคัญตาม D-016 (Kampai-first) ปรับ 2026-11-26 เป็น 27 รายการ รายละเอียด AC อยู่ใน `REQUIREMENTS.md`
 
 | # | Req ID | งาน | Priority | MoSCoW | ขึ้นกับ | Gate | Linear ID |
 |---|---|---|---|---|---|---|---|
@@ -31,6 +31,8 @@
 | 23 | OPS-001 | Runbook: kill switch, cost alert, แจ้งเหตุละเมิดข้อมูล | Medium | Must | PLAT-003, PRIV-001 | Gate 4 | |
 | 24 | UXR-001 | แผนทดสอบผู้ใช้จริง: 2–3 เครือข่ายที่ไม่ทับซ้อน (D-022), จำนวน, สคริปต์, เกณฑ์ผ่านของ H-007 ถึง H-009 และ H-001 | Medium | Should | — | ก่อน Gate 4 | |
 | 25 | WPL-001 | ชุด pilot องค์กร: กลุ่มประจำ, งบต่อหัวล่วงหน้า, ส่งออก CSV ไม่มี integration (เริ่มหลัง gate วัน 60) | Low | Could | GRP-002, ผ่าน gate D-020 | หลัง Gate 4 | |
+| 26 | PWA-001 | ติดตั้งลงมือถือแบบ PWA: manifest, service worker, ไอคอน, การ์ดติดตั้ง, โหมดเต็มจอ (ต้นแบบทำแล้ว รอทดสอบบนมือถือจริง) | High | Must | PLAT-001, HOST-001 | Build | |
+| 27 | HOST-001 | โฮสต์บน HTTPS พร้อมโดเมนและ deploy อัตโนมัติ (Q-020) | High | Must | Q-020 | ก่อนทดสอบบนมือถือ | |
 
 ## Critical path
 

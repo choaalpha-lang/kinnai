@@ -18,6 +18,8 @@
 | GRP-004 | การ์ดสรุปที่แชร์กลับเข้ากลุ่ม | Must | GRP-002, SOLO-004 |
 | GRP-005 | กติกาเวลาและเงื่อนไขการปิดโหวต | Should | GRP-002 |
 | PLAT-001 | Web app shell (mobile-first), i18n, design tokens, CI | Must | Gate 2 |
+| PWA-001 | ติดตั้ง KinNai ลงมือถือแบบ PWA (D-024) | Must | PLAT-001, HOST-001 |
+| HOST-001 | โฮสต์บน HTTPS พร้อมโดเมนและ deploy อัตโนมัติ | Must | Q-020 |
 | PLAT-002 | Supabase schema, anonymous user, Auth (Apple, Google), RLS | Must | PLAT-001 |
 | PLAT-003 | Places adapter ฝั่ง server, rate limit, cost cap | Must | SPIKE-001, PLAT-002 |
 | PRIV-001 | Consent ตำแหน่ง, privacy notice, ลบข้อมูล | Must | SPIKE-002, PLAT-002 |
@@ -346,6 +348,40 @@
 
 Next.js (React) + TypeScript (strict) บน Vercel (D-013) · mobile-first responsive ออกแบบที่ 360–430px และแสดงเป็นคอลัมน์กลางบน desktop · PWA manifest เพื่อเพิ่มลงหน้าจอหลัก (service worker ไม่บังคับใน MVP1) · bottom navigation 3 รายการ (กินไหน, Kampai, ฉัน) · i18n ไทย/อังกฤษ · design tokens จาก `DESIGN_SPEC.md` · CI: typecheck, lint, unit test และ e2e smoke บนเบราว์เซอร์ ทุก PR · Sentry browser SDK
 **AC:** Given PR ใหม่ When CI รัน Then typecheck, lint และ test ต้องผ่านจึง merge ได้ · Given แอป crash Then Sentry ได้รับรายงานโดยไม่มีข้อมูลส่วนบุคคลใน payload
+
+## PWA-001 — ติดตั้ง KinNai ลงมือถือแบบ PWA
+
+**User story:** ในฐานะผู้ใช้มือถือ ฉันอยากเพิ่ม KinNai ลงหน้าจอหลักและเปิดได้เหมือนแอป โดยไม่ต้องผ่าน App Store หรือ Google Play (D-024)
+
+**สถานะ:** ต้นแบบ `prototype/` ทำเป็น PWA แล้ว (manifest, service worker, ไอคอนชั่วคราว, การ์ดติดตั้ง, โหมดเต็มจอ) ผลทดสอบใน Chromium อยู่ใน `prototype/DEPLOY.md` ยังไม่ได้ทดสอบบนมือถือจริงและบน HTTPS จริง
+
+**Acceptance criteria**
+
+1. Given เปิดบน HTTPS ด้วย Chrome Android และเกณฑ์ติดตั้งครบ When ผู้ใช้กด "ติดตั้งแอป" Then เห็นหน้าติดตั้งของระบบ และหลังติดตั้งเปิดจากไอคอนได้แบบเต็มจอ (display standalone) ไม่มีแถบเบราว์เซอร์
+2. Given เปิดบน Safari ของ iPhone When แสดงการ์ดติดตั้ง Then เห็นขั้นตอน แชร์ → "เพิ่มลงหน้าจอโฮม" (iOS ไม่มี install prompt อัตโนมัติ)
+3. Given เปิดใน in-app browser (เช่น LINE) When แสดงการ์ดติดตั้ง Then แจ้งให้เปิดใน Safari หรือ Chrome ก่อน
+4. Given เปิดจากแอปที่ติดตั้งแล้ว When ใช้งาน Then ไม่แสดงการ์ดติดตั้งอีก
+5. Given เคยเปิดแอปแล้วและตอนนี้ออฟไลน์ When เปิดแอป Then เปิดได้จาก app shell และแสดงข้อความว่าออฟไลน์ ส่วนที่ต้องใช้เน็ต (ค้นหาร้านจริง โหวตกลุ่มจริง) แสดง error state ตามปกติ
+6. Given ปล่อยเวอร์ชันใหม่ When ผู้ใช้เปิดแอปครั้งถัดไป Then ได้ไฟล์ใหม่ (เปลี่ยนค่า cache version ใน service worker ทุกครั้งที่ shell เปลี่ยน)
+7. Given manifest When ตรวจ Then มี name, short_name, start_url, scope, display standalone, theme_color, background_color และไอคอน 192, 512 และ maskable (ไอคอนเป็นตัวอย่างชั่วคราวจนกว่าจะตัดสิน Q-019)
+8. Given ผู้ใช้เห็นการ์ดติดตั้ง When ไม่ต้องการ Then กด "ไว้ทีหลัง" ได้และการ์ดไม่ขึ้นซ้ำ และการ์ดอยู่ในเมนู "ฉัน" เสมอ
+
+**Edge cases:** iPhone เก็บข้อมูลของแอปที่ติดตั้งแยกจาก Safari (ข้อมูลที่ทำใน Safari ไม่ตามไป ต้อง login เพื่อผูกบัญชี ดู AUTH-001) · ลบแอปแล้วข้อมูลในเครื่องหาย · เบราว์เซอร์ไม่รองรับ service worker (แอปยังใช้งานได้ ไม่มีโหมดออฟไลน์) · ผู้ใช้ปฏิเสธหน้าติดตั้ง (ไม่ถามซ้ำทันที)
+
+**Security / privacy:** service worker เก็บเฉพาะไฟล์ shell ห้ามเก็บ response ของ API หรือข้อมูลผู้ใช้ · ต้องเสิร์ฟผ่าน HTTPS · scope จำกัดที่โฟลเดอร์ของแอป
+
+**Analytics:** `install_card_shown`, `install_card_dismissed`, `install_prompt_result`, `app_installed`, `app_opened_standalone`, `went_offline`
+
+**Tests:** CDP `Page.getInstallabilityErrors` ต้องว่าง · E2E เปิดซ้ำตอนออฟไลน์ · manual บน iPhone Safari และ Android Chrome จริง รวมกรณีเปิดจาก LINE
+
+---
+
+## HOST-001 — โฮสต์บน HTTPS
+
+เลือกที่โฮสต์และโดเมน (Q-020, Q-011) ให้เปิดแอปผ่าน HTTPS และ deploy อัตโนมัติจาก `main` (มี workflow ตัวอย่างสำหรับ GitHub Pages) ใช้ร่วมกับ Redirect URI ของ OAuth (AUTH-001)
+**AC:** Given push เข้า `main` When workflow ทำงาน Then เว็บอัปเดตโดยไม่ต้องอัปโหลดมือ · Given เปิด URL บนมือถือ Then ผ่านเกณฑ์ติดตั้งของ PWA-001
+
+---
 
 ## PLAT-002 — Supabase schema, auth, RLS
 

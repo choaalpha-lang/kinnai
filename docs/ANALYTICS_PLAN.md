@@ -22,6 +22,19 @@ Property ร่วมทุก event: `user_id` (Supabase user UUID ไม่ใ
 
 ตาม D-017 ผู้ใช้ใช้งานและตัดสินใจได้ทั้งหมดโดยไม่ login ทุก event จึงเกิดได้ก่อน login ส่งด้วย anonymous user ของ Supabase และ ID ของ PostHog แล้วเชื่อมกับบัญชีเมื่อ login สำเร็จ การขอ login เกิดหลังตัดสินใจจึงไม่อยู่ในช่วงเวลาของ TTY (ไม่มี `included_auth` อีกแล้ว) ทั้งหมดอยู่ใต้ consent analytics เดียวกัน
 
+### PWA / ติดตั้ง (D-024)
+
+| Event | เกิดเมื่อ | Properties |
+|---|---|---|
+| `install_card_shown` | การ์ดติดตั้งแสดง | `ios`, `can_prompt`, `in_app_browser` |
+| `install_card_dismissed` | กด "ไว้ทีหลัง" | — |
+| `install_prompt_result` | ผู้ใช้ตอบหน้าติดตั้งของระบบ | `outcome` (accepted / dismissed) |
+| `app_installed` | ติดตั้งสำเร็จ | — |
+| `app_opened_standalone` | เปิดจากแอปที่ติดตั้ง | — |
+| `went_offline` | อุปกรณ์ออฟไลน์ขณะใช้งาน | — |
+
+ตัวชี้วัดเสริม: สัดส่วนผู้ใช้ที่ติดตั้ง ÷ ผู้ที่เห็นการ์ด และสัดส่วนการเปิดแบบ standalone (ไม่ใช่ gate ของ MVP1)
+
 ### Solo
 
 | Event | เกิดเมื่อ | Properties |

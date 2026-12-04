@@ -33,6 +33,7 @@ MVP1 เป็น web app (D-013) จึงยังไม่ต้องสม�
 ## 2. สมัครก่อนเริ่ม Build (หลังอนุมัติ Gate 2)
 
 ### Hosting และโดเมน
+- [ ] **ทางเร็วเพื่อทดสอบติดตั้งบนมือถือ (D-024):** โฮสต์โฟลเดอร์ `prototype/` (index.html, sw.js, manifest.webmanifest, icons/) บน host แบบ static ที่เป็น HTTPS เช่น GitHub Pages (มี workflow ให้แล้ว ต้องมี `main`), Netlify, Cloudflare Pages ดู `prototype/DEPLOY.md` (Q-020)
 - [ ] Vercel: สร้างบัญชีและเชื่อม GitHub
 - [ ] ตรวจเงื่อนไขของแผนฟรี ว่าอนุญาตการใช้งานเชิงพาณิชย์และการทดสอบกับผู้ใช้จริงหรือไม่ (Q-011) ถ้าไม่ ต้องใช้แผนเสียเงินหรือ host อื่น
 - [ ] ผูกโดเมนกับ Vercel และตรวจว่าเป็น HTTPS (Geolocation API ต้องใช้ HTTPS)

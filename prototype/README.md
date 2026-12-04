@@ -16,3 +16,8 @@ Updated for D-016 to D-023 (existing colour palette kept):
 
 After editing `kinnai-prototype.html`, regenerate `index.html` by wrapping it in
 `<!doctype html><html lang="th"><head>...</head><body>` ... `</body></html>`.
+
+## Installable PWA (D-024)
+
+`index.html` + `sw.js` + `manifest.webmanifest` + `icons/` make the prototype installable on phones once served over HTTPS.
+See `DEPLOY.md` for hosting, install steps, limits and test results. Rebuild `index.html` with `python3 prototype/build.py`.

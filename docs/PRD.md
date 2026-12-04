@@ -20,7 +20,7 @@ MVP1 ถือว่าสำเร็จเมื่อผ่าน gate 90 ว
 
 ## 3. ขอบเขต
 
-**In scope (เรียงตามความสำคัญ D-016):** GRP-002 ถึง 005 (Kampai บนเว็บ), ANL-001/002, PLAT-001 ถึง 003, PRIV-001, SOLO-002/004 (ระบบแนะนำและแผนที่ที่ใช้ร่วม), SOLO-001/003/005 (Solo), AUTH-001, INT-001 (โครงข้อมูล), BRAND-001 · GRP-001 ส่งมอบแล้วเป็นต้นแบบ · WPL-001 หลัง gate วัน 60 (Could)
+**In scope (เรียงตามความสำคัญ D-016):** GRP-002 ถึง 005 (Kampai บนเว็บ), PWA-001 และ HOST-001 (ติดตั้งลงมือถือ D-024), ANL-001/002, PLAT-001 ถึง 003, PRIV-001, SOLO-002/004 (ระบบแนะนำและแผนที่ที่ใช้ร่วม), SOLO-001/003/005 (Solo), AUTH-001, INT-001 (โครงข้อมูล), BRAND-001 · GRP-001 ส่งมอบแล้วเป็นต้นแบบ · WPL-001 หลัง gate วัน 60 (Could)
 
 **Out of scope ใน MVP1 (D-008, D-013):** แอปบน App Store และ Google Play · push notification · ใช้งานออฟไลน์เต็มรูปแบบ · การชำระเงินและ subscription (Plus และ Kampai Premium ถอดแล้ว D-018) · ระบบ referral แบบให้รางวัล · ระบบ Intent Exchange และการแสดง offer (ทำเฉพาะโครงข้อมูล INT-001) · affiliate และ sponsored result · merchant portal · การแนะนำด้วย LLM · LINE Login, OTP, อีเมลและรหัสผ่าน (D-011, D-014) · รีวิวหรือรูปที่ผู้ใช้สร้าง
 
