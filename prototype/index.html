@@ -155,6 +155,7 @@ h3{font-size:15px;margin:0;line-height:1.4}
 .ktab small{color:var(--muted);font-size:11.5px}
 .povbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--mango-soft);color:var(--mango-text);border-radius:10px;padding:6px 10px;font-size:11.5px}
 .sp{height:2px}
+.cta{position:sticky;bottom:0;z-index:2;display:flex;flex-direction:column;gap:6px;padding:10px 0 8px;background:var(--cream);border-top:1px solid var(--line)}
 .how{margin:0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:3px}
 /* installed / phone: show only the app, full screen */
 body.appmode .head,body.appmode .console{display:none}
@@ -363,16 +364,16 @@ function vKampai(){
   }else if(K.step===1){
     h+='<div class="card"><span class="label">'+L('ลิงก์ชวนเพื่อน (ตัวอย่าง ใช้งานจริงไม่ได้ หมดอายุใน 24 ชั่วโมง)','Invite link (example, not live, expires in 24 hours)')+'</span><b style="word-break:break-all">kinnai.example/k/7QF2</b><div class="row"><button class="btn small ghost" data-act="kcopy">'+L('คัดลอกลิงก์','Copy link')+'</button><button class="btn small ghost" data-act="kshare">'+L('แชร์เข้าแชต','Share to chat')+'</button><button class="btn small ghost" data-act="povstart">'+L('ลองเปิดลิงก์เป็นเพื่อน','Open as a friend')+'</button></div>'+(K.copy?'<span class="sub">'+K.copy+'</span>':'')+'</div>';
     if(S.inApp)h+='<div class="notice">'+L('คุณเปิดจากแอปแชต เพื่อนที่เปิดลิงก์ในแอปแชตโหวตได้ครบโดยไม่ต้อง login','You are inside a chat app. Friends opening the link there can vote without signing in.')+'</div>';
-    h+='<div class="card"><h3>'+esc(K.name)+' · '+kMembers()+L(' คนตอบแล้ว',' answered')+'</h3><div><div class="member"><div class="av">'+L('คุณ','Me').charAt(0)+'</div><span>'+L('คุณ (ผู้จัด)','You (organizer)')+'</span><span class="meta">'+K.my.map(function(c){return cu(c).e}).join(' ')+'</span></div>'+FRIENDS.slice(0,K.opened).map(function(f){return memberRow(f)}).join('')+'</div>'+(K.opened<FRIENDS.length?'<p class="sub">'+L('กำลังรอเพื่อนเปิดลิงก์...','Waiting for friends to open the link...')+'</p>':'')+'</div>';
+    h+='<div class="card"><h3>'+esc(K.name)+' · '+kMembers()+L(' คนเข้าร่วมแล้ว',' joined')+'</h3><div><div class="member"><div class="av">'+L('คุณ','Me').charAt(0)+'</div><span>'+L('คุณ (ผู้จัด)','You (organizer)')+'</span><span class="meta">'+K.my.map(function(c){return cu(c).e}).join(' ')+'</span></div>'+FRIENDS.slice(0,K.opened).map(function(f){return memberRow(f)}).join('')+'</div>'+(K.opened<FRIENDS.length?'<p class="sub">'+L('กำลังรอเพื่อนเปิดลิงก์...','Waiting for friends to open the link...')+'</p>':'')+'</div>';
     h+='<div class="field"><span class="label">'+L('คุณอยากกินแนวไหน เลือกได้หลายอย่าง','What do you feel like? Pick any')+'</span>'+chips('kmy',CUIS.slice(1),K.my)+'</div>';
-    h+='<button class="btn" data-act="kstart"'+(K.my.length&&K.answered>=1?'':' disabled')+'>'+L('เริ่มโหวต','Start voting')+'</button><p class="sub" style="text-align:center;font-size:12px">'+L('ต้องมีผู้ตอบอย่างน้อย 2 คนรวมคุณ · เริ่มจับเวลา Group Time to Yes ตรงนี้ · ปิดโหวตอัตโนมัติใน 5 นาที','Needs at least 2 answers including you · Group Time to Yes starts here · Voting auto-closes in 5 minutes')+'</p>';
+    h+='<div class="cta"><button class="btn" data-act="kstart"'+(K.my.length&&K.answered>=1?'':' disabled')+'>'+L('เริ่มโหวต','Start voting')+'</button><p class="sub" style="text-align:center;font-size:12px">'+L('ต้องมีผู้ตอบอย่างน้อย 2 คนรวมคุณ · เริ่มจับเวลา Group Time to Yes ตรงนี้ · ปิดโหวตอัตโนมัติใน 5 นาที','Needs at least 2 answers including you · Group Time to Yes starts here · Voting auto-closes in 5 minutes')+'</p></div>';
   }else if(K.step===2){
     var t=kTally(),voted=kVoted(),mem=kMembers();
     h+='<div class="row split"><h3>'+L('โหวตร้านที่อยากไป','Vote for a place')+'</h3><span class="meta">'+L('ปิดใน ','Closes in ')+'<span class="cd" id="cdVote">'+mmss(Math.max(0,K.deadline-Date.now()))+'</span></span></div>';
     if(K.dlWarn)h+='<div class="notice">'+L('ถึงเวลาแล้วแต่มีเสียงน้อยกว่า 2 จึงไม่ปิดอัตโนมัติ ขยายเวลาหรือยกเลิกได้','Time is up but fewer than 2 voices, so it did not auto-close.')+'</div>';
     K.short.forEach(function(x){var r=x.r,v=t[r.id];h+='<article class="card"><div class="rhead"><div class="thumb">'+cu(r.c).e+'</div><div><h3>'+esc(nm(r))+'</h3><div class="meta">฿'+r.p+L('/คน','/person')+' · '+dist(r)+' · '+L('ตรงใจ ','Fits ')+x.m+'/'+mem+L(' คน',' people')+'</div></div></div><div class="row"><div class="bar" style="flex:1"><b style="width:'+Math.min(100,v/mem*100)+'%"></b></div><span class="meta">'+v+L(' เสียง',' votes')+'</span></div><button class="btn small '+(K.mine===r.id?'':'ghost')+'" data-act="kvote" data-v="'+r.id+'">'+(K.mine===r.id?L('คุณโหวตร้านนี้','Your vote'):L('โหวตร้านนี้','Vote'))+'</button></article>'});
     h+='<p class="sub">'+L('โหวตแล้ว '+voted+' จาก '+mem+' คน ผู้ที่ยังไม่โหวตเมื่อปิดนับเป็นงดออกเสียง · ต้นแบบ: โหวตร้านสุดท้ายในรายการเพื่อให้คะแนนเสมอ','Voted '+voted+' of '+mem+'. Non-voters count as abstaining when closed. Prototype tip: vote for the last place to force a tie.')+'</p>';
-    h+='<button class="btn" data-act="kclose"'+(voted>=2?'':' disabled')+'>'+L('ปิดโหวตและสรุปผล','Close voting')+'</button>';
+    h+='<div class="cta"><button class="btn" data-act="kclose"'+(voted>=2?'':' disabled')+'>'+L('ปิดโหวตและสรุปผล','Close voting')+'</button></div>';
   }else if(K.step===3){
     var w=K.winner?by(R,K.winner):null;
     if(K.noResult){
@@ -476,7 +477,9 @@ function tick(){
   var gb=document.getElementById('grpB');gb.style.width=Math.min(100,g/3000)+'%';gb.style.background=g>300000?'var(--coral)':'';
   var ge=document.getElementById('grpE');if(ge){var e2=K.e2e!=null?K.e2e:K.tc0?now-K.tc0:0;ge.textContent='นับจากสร้างกลุ่ม: '+mmss(e2)}
   if(M.dirty){M.dirty=0;renderConsole()}}
-function render(){renderApp();renderConsole();setMode()}
+function render(){if(S.down&&Date.now()-S.downAt<3000){S.pending=true;return}S.pending=false;renderApp();renderConsole();setMode()}
+document.addEventListener('pointerdown',function(){S.down=true;S.downAt=Date.now()},true);
+['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){S.down=false;if(S.pending)setTimeout(function(){if(S.pending&&!S.down)render()},150)},true)});
 
 /* ---------- actions ---------- */
 function abandon(){if(S.t0&&!S.decision){ev('session_abandoned',{session:'s'+S.sid,at_screen:S.screen})}}

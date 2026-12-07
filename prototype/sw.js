@@ -1,6 +1,6 @@
 /* KinNai service worker: caches the app shell so the app opens offline.
    Bump CACHE when any shell file changes. */
-const CACHE = 'kinnai-shell-v1';
+const CACHE = 'kinnai-shell-v2';
 const SHELL = [
   './',
   'index.html',
