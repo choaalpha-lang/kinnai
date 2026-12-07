@@ -164,7 +164,7 @@ body.appmode .cols{display:block}
 body.appmode .phone{position:static;border:0;border-radius:0;height:100vh;height:100dvh;max-width:none;width:100%;margin:0}
 body.appmode .appbar{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 body.appmode .tabbar{padding-bottom:env(safe-area-inset-bottom,0px)}
-body.appmode .screen{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+body.appmode .screen{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 </style>
 
 <div class="wrap">
@@ -483,7 +483,7 @@ document.addEventListener('pointerdown',function(){S.down=true;S.downAt=Date.now
 
 /* ---------- actions ---------- */
 function abandon(){if(S.t0&&!S.decision){ev('session_abandoned',{session:'s'+S.sid,at_screen:S.screen})}}
-function copy(text,done){var ok=L('คัดลอกแล้ว','Copied'),no=L('คัดลอกอัตโนมัติไม่ได้: ','Could not copy automatically: ')+text;try{navigator.clipboard.writeText(text).then(function(){done(ok)},function(){done(no)})}catch(e){done(no)}}
+function copy(text,done){var ok=L('คัดลอกแล้ว','Copied'),no=L('คัดลอกอัตโนมัติไม่ได้: ','Could not copy automatically: ')+esc(text);try{navigator.clipboard.writeText(text).then(function(){done(ok)},function(){done(no)})}catch(e){done(no)}}
 function gid(){return 'g'+K.run.toFixed(0).slice(-4)}
 var A={
   lang:function(v){P.lang=v;save()},
