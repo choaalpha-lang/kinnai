@@ -90,6 +90,7 @@
 | Q-017 | วิธีแชร์ลิงก์กลับเข้า LINE จากเว็บ (ลิงก์ share ของ LINE และ Web Share API) และการแสดงตัวอย่างลิงก์ ยังไม่ได้ตรวจเอกสารของ LINE | Claude Code ตรวจใน Gate 2 | Gate 2 | Open |
 | Q-018 | ขอบเขต SPIKE-002 ต้องครอบคลุม intent data แบบรวมและการติดตามผู้ใช้ไม่ระบุตัวตน (F-09) | Founder + ที่ปรึกษากฎหมาย | ก่อน Gate 4 | Open |
 | Q-020 | เลือกที่โฮสต์ (GitHub Pages, Netlify, Cloudflare Pages, Vercel) และโดเมน เพื่อให้ติดตั้งบนมือถือได้ ต้องมีสาขา `main` ถ้าใช้ workflow ที่เตรียมไว้ | Founder | ก่อนทดสอบบนมือถือจริง | Open |
+| Q-021 | พิจารณา Change Request ของ Kampai (CR-K01 ถึง CR-K24) และตัดสิน D1 ถึง D9 ใน `CHANGE_REQUESTS_KAMPAI.md` | Founder | ก่อนแก้ต้นแบบรอบถัดไป | Open: ยังไม่มีการแก้ตามรายการ ยกเว้น 2 บั๊กที่แก้แล้ว (เลื่อนหน้าจอไม่ได้, XSS) |
 | Q-009 | ต้องขออีเมลจาก Apple/Google หรือใช้เฉพาะ account ID | Founder | Gate 2 | Open (ข้อเสนอ: ไม่ขออีเมล) |
 | ~~Q-008~~ | GRP-001 จะ port เข้าแอปจริงใน MVP1 หรือไม่ | Founder | — | **ปิดแล้ว 2026-11-26:** สร้าง Kampai จริงใน MVP1 (D-016) ต้นแบบ HTML เป็นแบบอ้างอิง |
 
