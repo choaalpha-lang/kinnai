@@ -5,8 +5,9 @@
 
 ## 1. Event schema
 
-Property ร่วมทุก event: `user_id` (Supabase user UUID ไม่ใช่ account ID ของ Apple/Google), `session_id`, `app_version`, `platform`, `lang`, `client_ts`, server timestamp ของ PostHog · event ของกลุ่มมี `group_id` และ `member_pseudo_id` (รหัสไม่ระบุตัวตนที่ระบบสร้างเอง ไม่ใช่ชื่อหรือ account ID)
+Property ร่วมทุก event: `user_id` (Supabase user UUID ไม่ใช่ account ID ของ Apple/Google), `session_id`, `app_version`, `platform`, `lang`, `client_ts`, server timestamp ของ PostHog · event ของกลุ่มมี `group_id` **ทุก event ไม่มีข้อยกเว้น** และ `member_pseudo_id` ของผู้กระทำ (รหัสไม่ระบุตัวตนที่ระบบสร้างเอง ไม่ใช่ชื่อหรือ account ID ผู้จัดใช้ค่าเดียวกันทุก event) ขอบเขตของ ID (ต่อ anonymous user หรือต่อกลุ่ม) ยังรอ Q-022
 ห้ามมีใน event: พิกัด, ชื่อ, เบอร์โทร, free-text
+**สัญญา event (ตรึงก่อนเก็บข้อมูลจริง ตาม CR-K12):** ห้ามใช้ชื่อ event เดียวกันข้ามบทบาท · event ผู้ร่วมกลุ่มที่ดูผลใช้ `group_result_viewed` · `group_decision_confirmed` เป็นของผู้จัดเท่านั้นและเป็นฐานของ North Star · ผู้ร่วมกลุ่มที่ออกจากกลุ่มเพื่อไปสร้างกลุ่มเองส่ง `group_participant_left` · property ที่เปลี่ยนใน spec 2026-12-14 ทำเครื่องหมาย (ใหม่) ด้านล่าง
 
 ### Auth (D-017: ขอหลังตัดสินใจสำเร็จ)
 
@@ -64,18 +65,21 @@ Property ร่วมทุก event: `user_id` (Supabase user UUID ไม่ใ
 | `group_link_opened` | มีคนเปิดลิงก์ | `group_id`, `member_pseudo_id`, `is_new_pseudo_id`, `is_existing_kinnai_user` (ใช้คำนวณ saturation), `in_app_browser` |
 | `group_joined` | ผู้ร่วมกลุ่มกดเข้าร่วม | `group_id`, `member_pseudo_id` |
 | `group_preference_set` | ผู้ร่วมกลุ่มเลือกประเภทอาหาร | `group_id`, `cuisine_count` |
-| `group_decision_start` | ผู้จัดกด "เริ่มโหวต" หรือถึงเวลาเริ่มอัตโนมัติ | `group_id`, `members` |
+| `group_decision_start` | ผู้จัดกด "เริ่มโหวต" หรือถึงเวลาเริ่มอัตโนมัติ | `group_id`, `members`, `late_join_policy` = `locked_list` (ใหม่, D-025) |
 | `group_shortlist_shown` | รายการโหวตแสดง | `group_id`, `count`, `latency_ms` |
-| `group_vote_cast` | โหวต (นับการเปลี่ยนเสียงด้วย) | `group_id`, `member_pseudo_id`, `is_change` |
+| `group_vote_cast` | โหวตหรือเปลี่ยนเสียง รวมเลือก "ยังไม่แน่ใจ" | `group_id`, `member_pseudo_id`, `is_change`, `choice` = `unsure` เมื่อเลือกยังไม่แน่ใจ (ใหม่, D-026), `late_joiner` (ใหม่, D-025), `taps_since_open` (ฝั่งผู้ร่วมกลุ่ม) |
 | `group_vote_closed` | ปิดโหวต | `group_id`, `votes`, `tie`, `abstained`, `closed_by` (organizer / deadline) |
 | `group_tie_broken` | ผู้จัดเลือกเมื่อเสมอ | `group_id`, `by: organizer` |
 | `group_tie_reminder_shown` | แสดงคำเตือนผู้จัดเมื่อเสมอ (D-023) | `group_id` |
 | `group_closed_no_result` | ผู้จัดไม่เลือกภายใน 5 นาที กลุ่มปิดโดยไม่มีผล | `group_id`, `reason: tie_unresolved` |
 | `group_vote_restarted` | ผู้จัดเริ่มโหวตใหม่ | `group_id` |
 | `group_deadline_reached_below_quorum` | ถึงเวลาปิดแต่มีเสียงน้อยกว่า 2 | `group_id`, `voices` |
-| `group_deadline_extended` | ผู้จัดขยายเวลา | `group_id` |
-| `group_decision_confirmed` | ผู้จัดยืนยันผล | `group_id`, `time_to_yes_ms`, `within_5min`, `abstained`, `tie_broken_by_organizer` |
-| `group_result_shared` | แชร์การ์ดสรุป | `group_id`, `channel` |
+| `group_deadline_extended` | ผู้จัดขยายเวลา | `group_id`, `by` = organizer, `minutes` |
+| `group_decision_confirmed` | **ผู้จัดเท่านั้น** ยืนยันผล | `group_id`, `decision_id` (ใหม่), `time_to_yes_ms`, `within_5min`, `abstained`, `tie_broken_by_organizer` |
+| `group_result_viewed` (ใหม่) | ผู้ร่วมกลุ่มเห็นผลสรุป ไม่นับเป็นการตัดสินใจ | `group_id`, `member_pseudo_id`, `voted`, `changed_vote` |
+| `group_result_shared` | แชร์ผลสรุป | `group_id`, `decision_id`, `channel` (web_share / copy) |
+| `map_opened` (กลุ่ม) | เปิดแผนที่ของร้านที่ชนะ | `group_id`, `decision_id`, `provider` |
+| `group_participant_left` (ใหม่) | ผู้ร่วมกลุ่มออกไปสร้างกลุ่มเอง (ไม่ใช่การลบข้อมูล) | `group_id`, `reason` |
 | `group_cta_create_clicked` | กด "จัดนัดของคุณเอง" | `group_id`, `source_group_id` |
 | `group_cancelled` / `group_expired` | ยกเลิกหรือหมดอายุ | `group_id`, `at_step`, `elapsed_ms` |
 | `group_member_left` | ผู้ร่วมกลุ่มลบการเข้าร่วมของตน | `group_id` |
@@ -118,7 +122,7 @@ Property ร่วมทุก event: `user_id` (Supabase user UUID ไม่ใ
 - **I** = จำนวนผู้เปิดลิงก์ที่ไม่ซ้ำ (`group_link_opened` นับ `member_pseudo_id` ที่ไม่ซ้ำ) ใช้เป็นตัวแทนของ "ผู้รับเชิญ" เพราะจำนวนคนที่เห็นข้อความในแชตวัดไม่ได้ ข้อจำกัด: ผู้ที่เห็นลิงก์แต่ไม่เปิดไม่ถูกนับ ทำให้ A ดูสูงกว่าที่ strategy คิด แต่ K ซึ่งเท่ากับ "จำนวนผู้จัดใหม่ที่เกิดจากกลุ่มหนึ่ง" ไม่ได้รับผลกระทบ
 - **A** = ผู้ที่ `group_joined` ÷ I
 - **H** = ผู้ร่วมกลุ่มที่ภายหลังเป็น "ผู้จัดใหม่" ÷ ผู้ร่วมกลุ่มที่ `group_joined`
-- **ผู้จัดใหม่** = `member_pseudo_id` ที่ `group_created` ครั้งแรกภายใน 14 วันหลังเข้าร่วมกลุ่มต้นทาง (14 วันเป็นข้อเสนอ) โดยก่อนหน้านั้นไม่เคยเป็นผู้จัดและไม่เคยเป็นสมาชิกของกลุ่มอื่นใน KinNai
+- **ผู้จัดใหม่** = `member_pseudo_id` ที่ `group_created` ครั้งแรกภายใน 14 วันหลังเข้าร่วมกลุ่มต้นทาง (14 วันเป็นข้อเสนอ) โดยก่อนหน้านั้นไม่เคยเป็นผู้จัดและไม่เคยเป็นสมาชิกของกลุ่มอื่นใน KinNai **นับครั้งเดียวต่อผู้จัด** ผู้จัดคนเดิมที่สร้างกลุ่มที่สอง สาม ไม่ถูกนับเป็นผู้จัดใหม่ซ้ำ (ต้นแบบเดิมนับซ้ำ แก้แล้วในแผง K แต่ยังนับในเบราว์เซอร์) ถ้าเลือก ID แยกต่อกลุ่ม (Q-022) จะเชื่อมผู้ร่วมกลุ่มเป็นผู้จัดใหม่ไม่ได้และ H วัดจากข้อมูลในระบบไม่ได้ ต้องตัดสิน Q-022 ก่อน Gate 2
 - กลุ่มที่เริ่มหลังวันที่ 16 ของช่วงทดสอบจะยังวัด H ไม่ครบเมื่อสิ้นวันที่ 30 ต้องรายงานว่ายังไม่ครบ
 
 **กติกากัน False Virality**
@@ -127,6 +131,7 @@ Property ร่วมทุก event: `user_id` (Supabase user UUID ไม่ใ
 - รายงาน K พร้อมช่วงความเชื่อมั่นและจำนวนกลุ่มที่ใช้ ขนาดตัวอย่างขั้นต่ำยังไม่กำหนด (UNKNOWN) ไม่สรุป gate จากข้อมูลน้อยเกินไป (R-011)
 - รายงานแยกตามเครือข่ายต้นทาง (`ref_code`) เพื่อดูว่ามีเครือข่ายเดียวที่ผลักค่า K หรือไม่ (D-022)
 - บุคคลเดียวกันข้ามอุปกรณ์หรือหลังล้างเบราว์เซอร์รวมกันไม่ได้ (A-010) ต้องระบุข้อจำกัดนี้ทุกครั้งที่รายงาน
+- กติกาเพิ่มจาก CR-K12/K23: คำนวณ I, A, H, K, saturation, completion ฝั่งเซิร์ฟเวอร์จากตัวระบุไม่ซ้ำ (ไม่ใช้ตัวนับในเบราว์เซอร์) · กลุ่มที่ผู้จัดทดสอบภายในติด `is_internal` · "ผู้ร่วมกลุ่มที่ดูผล" (`group_result_viewed`) ไม่นับเป็นการตัดสินใจ · ผู้ที่เลือก "ยังไม่แน่ใจ" นับเป็นงดออกเสียงในตัวหารของ participation rate (D-026)
 
 ### Gate วัน 31–60: Repeat behavior
 

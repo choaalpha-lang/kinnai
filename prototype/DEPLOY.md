@@ -12,6 +12,7 @@ index.html
 sw.js
 manifest.webmanifest
 icons/  (icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png)
+fonts/  (Prompt woff2 ชุด thai และ latin รวม 8 ไฟล์ + OFL-Prompt.txt ต้องโฮสต์ด้วยกัน ถ้าขาด service worker จะติดตั้งไม่สำเร็จเพราะ precache ฟอนต์)
 ```
 
 ใช้พาธแบบสัมพัทธ์ทั้งหมด จึงวางไว้ที่รากโดเมนหรือในโฟลเดอร์ย่อย (เช่น `https://ชื่อ.github.io/kinnai/`) ก็ได้
@@ -35,8 +36,8 @@ icons/  (icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touc
 ## เมื่อแก้โค้ดต้นแบบ
 
 1. แก้ `prototype/kinnai-prototype.html` (ต้นฉบับ ใช้ publish เป็น artifact ด้วย)
-2. รัน `python3 prototype/build.py` เพื่อสร้าง `index.html` ใหม่
-3. เปลี่ยนค่า `CACHE` ใน `prototype/sw.js` (เช่น `kinnai-shell-v2`) เพื่อให้เครื่องที่ติดตั้งไว้ได้ไฟล์ใหม่
+2. รัน `python3 prototype/build.py` เพื่อสร้าง `index.html` (PWA) และ `kinnai-artifact.html` (ไฟล์เดียว ฝังฟอนต์ ใช้ publish เป็น artifact)
+3. เปลี่ยนค่า `CACHE` ใน `prototype/sw.js` (ตอนนี้ `kinnai-shell-v3` เช่นเปลี่ยนเป็น `kinnai-shell-v4`) เพื่อให้เครื่องที่ติดตั้งไว้ได้ไฟล์ใหม่
 4. commit และ push
 
 ## ข้อจำกัดที่ต้องรู้

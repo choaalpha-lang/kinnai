@@ -3,7 +3,9 @@
 Review artifact. Synthetic data only; no backend, no real location, no payments, no real login.
 
 - `index.html` — open directly in a browser (standalone copy).
-- `kinnai-prototype.html` — the same page without the document wrapper (source used for publishing).
+- `kinnai-prototype.html` — the same page without the document wrapper (source; fonts referenced from `fonts/`).
+- `kinnai-artifact.html` — single-file build with the self-hosted fonts inlined (what is published as the Artifact).
+- `fonts/` — self-hosted Prompt (SIL OFL), no third-party font request (D-028).
 
 Updated for D-016 to D-023 (existing colour palette kept):
 

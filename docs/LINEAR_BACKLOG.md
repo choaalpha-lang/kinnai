@@ -2,7 +2,7 @@
 
 สถานะ: **ยังไม่ได้ sync กับ Linear** session นี้ไม่มี Linear tool คอลัมน์ "Linear ID" เว้นว่างจนกว่าจะสร้าง issue จริง ไฟล์ import: `LINEAR_IMPORT.csv`
 
-ลำดับเรียงตาม dependency และความสำคัญตาม D-016 (Kampai-first) ปรับ 2026-11-26 เป็น 27 รายการ รายละเอียด AC อยู่ใน `REQUIREMENTS.md`
+ลำดับเรียงตาม dependency และความสำคัญตาม D-016 (Kampai-first) ปรับ 2026-11-26 เป็น 27 รายการ (2026-12-14: เพิ่ม KCR-01 ถึง KCR-07 จาก CR-K รอบ B/C ดู LINEAR_IMPORT.csv) รายละเอียด AC อยู่ใน `REQUIREMENTS.md`
 
 | # | Req ID | งาน | Priority | MoSCoW | ขึ้นกับ | Gate | Linear ID |
 |---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@
 | 6 | ANL-002 | ตัวชี้วัดแบบ strategy: K (I × A × H), organizer repeat, saturation, completion ใน 5 นาที พร้อมช่วงความเชื่อมั่น | High | Must | ANL-001, GRP-002 | Build | |
 | 7 | PLAT-003 | Places adapter (Edge Function), rate limit, daily cap, kill switch, 1 การค้นหาต่อกลุ่ม | High | Must | SPIKE-001, PLAT-002 | Build | |
 | 8 | PRIV-001 | หน้าอธิบายก่อนขอตำแหน่ง, privacy notice, consent log, ลบข้อมูล, ลบการเข้าร่วมของผู้ร่วมกลุ่ม | High | Must | SPIKE-002, PLAT-002 | Build | |
-| 9 | GRP-003 | ผู้ร่วมกลุ่มโดยไม่ต้อง login (anonymous session, ชื่อเล่นไม่บังคับ, ใช้ได้ใน LINE in-app browser) | High | Must | PLAT-002, PRIV-001 | Build | |
+| 9 | GRP-003 | ผู้ร่วมกลุ่มโดยไม่ต้อง login (anonymous session, ไม่มีชื่อเล่น D-027, ใช้ได้ใน LINE in-app browser) | High | Must | PLAT-002, PRIV-001 | Build | |
 | 10 | GRP-002 | Kampai บนเว็บ: สร้างกลุ่ม ลิงก์ โหวต ปิดโหวต เสมอผู้จัดเลือก งดออกเสียง | High | Must | PLAT-001, PLAT-002, PLAT-003, SOLO-002, GRP-003 | Build | |
 | 11 | GRP-004 | การ์ดสรุปที่แชร์กลับเข้ากลุ่ม (Web Share, ตัวอย่างลิงก์, ปุ่มจัดนัดของคุณเอง) | High | Must | GRP-002, SOLO-004 | Build | |
 | 12 | GRP-005 | กติกาเวลาและเงื่อนไขการปิดโหวต | Medium | Should | GRP-002 | Build | |

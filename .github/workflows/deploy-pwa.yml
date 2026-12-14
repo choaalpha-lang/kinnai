@@ -27,6 +27,7 @@ jobs:
           mkdir _site
           cp prototype/index.html prototype/sw.js prototype/manifest.webmanifest _site/
           cp -r prototype/icons _site/icons
+          cp -r prototype/fonts _site/fonts
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
