@@ -1,0 +1,236 @@
+[
+ {
+  "id": "K08a",
+  "name": "no third-party request on first load (D-028)",
+  "pass": true,
+  "detail": "0 external requests"
+ },
+ {
+  "id": "K08b",
+  "name": "self-hosted Prompt font requested and applied",
+  "pass": true,
+  "detail": "16 woff2 requests, document.fonts.check=true"
+ },
+ {
+  "id": "K20a",
+  "name": "html lang follows language toggle",
+  "pass": true,
+  "detail": "en/th"
+ },
+ {
+  "id": "K24a",
+  "name": "organizer sees counts, never friend names or who is silent (D-027)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K05a",
+  "name": "late joiners vote from the locked list and a notice says so (D-025)",
+  "pass": true,
+  "detail": "มี 2 คนเข้าร่วมหลังเริ่มโหวต"
+ },
+ {
+  "id": "K05b",
+  "name": "fit label keeps a fixed denominator",
+  "pass": true,
+  "detail": "ตรงใจ 2 จาก 2 คนที่ตอบตอนเริ่ม"
+ },
+ {
+  "id": "K12a",
+  "name": "late voters flagged in event log (late_joiner:true) and all events carry group_id",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K12b",
+  "name": "every group_* event in the log has group_id",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K20b",
+  "name": "vote buttons have unique accessible names",
+  "pass": true,
+  "detail": "โหวต ก๋วยเตี๋ยวเรือท่าน้ำ | โหวต บะหมี่เกี๊ยวปูซอยสาม"
+ },
+ {
+  "id": "K01a",
+  "name": "organizer can change vote until close",
+  "pass": true,
+  "detail": "false,true,false,false"
+ },
+ {
+  "id": "K01b",
+  "name": "\"not sure\" clears the vote and counts as abstain",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K16a",
+  "name": "cancel asks for confirmation first",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K16b",
+  "name": "keep going returns to the vote",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K05c",
+  "name": "below 2 voices at deadline: warning, no auto-close (D-025)",
+  "pass": true,
+  "detail": "voices=0"
+ },
+ {
+  "id": "K05d",
+  "name": "later votes do NOT trigger auto-close after the warning",
+  "pass": true,
+  "detail": "still on voting screen"
+ },
+ {
+  "id": "K06a",
+  "name": "extend +5 min clears the warning",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K17",
+  "name": "tie: choose-and-confirm in one tap lands on the confirmed result",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K03a",
+  "name": "result share uses Web Share with place, area, walk time, map link and group link",
+  "pass": true,
+  "detail": "มื้อเที่ยงทีม Product → ก๋วยเตี๋ยวเรือท่าน้ำ (อโศก · เดิน ~5 นาที · ฿55/คน) | แผนที่: https://www.google.com/maps/search/?api=1&query=Pier%20Boat%20Noodles%20Asok%20Bangkok | ตัดสินใจกับ KinNai: https://kinnai.example/k/7QF2"
+ },
+ {
+  "id": "K03b",
+  "name": "map link targets the winning place name, not a generic cuisine search",
+  "pass": true,
+  "detail": "search/?api=1&query=Pier Boat Noodles Asok Bangkok"
+ },
+ {
+  "id": "K03c",
+  "name": "map_opened/result_shared carry decision_id",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K22a",
+  "name": "sign-in button order follows platform (non-iOS: Google first)",
+  "pass": true,
+  "detail": "google,apple"
+ },
+ {
+  "id": "K24b",
+  "name": "participant view has no nickname field (D-027)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K02a",
+  "name": "participant sees a live, ticking countdown (not fixed text)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K01c",
+  "name": "participant can change vote after voting; stays on vote screen",
+  "pass": true,
+  "detail": "false,true,false,false"
+ },
+ {
+  "id": "K01d",
+  "name": "participant \"not sure\" counts as abstain",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K22b",
+  "name": "reopening the link resumes the same participant (vote kept)",
+  "pass": true,
+  "detail": "มุมมองเพื่อนที่เปิดลิงก์ (ต้นแบบ) / ← กลับไปผู้จัด / คุณอยากกินแนวไหน แล้วโหวตร้านเลย"
+ },
+ {
+  "id": "K02b",
+  "name": "result appears when organizer closes (no fixed \"organizer chose\" text without a tie)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K12c",
+  "name": "participant side never emits group_decision_confirmed (uses group_result_viewed)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K12d",
+  "name": "participant events carry member_pseudo_id, is_existing_kinnai_user at open",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K03d",
+  "name": "participant share sends the RESULT text (not the invite link only)",
+  "pass": true,
+  "detail": "ข้าวเที่ยงทีม Ops → ก๋วยเตี๋ยวเรือท่าน้ำ (อโศก · เดิน ~5 นาที · ฿55/คน) | แผนที่: https://www.google.com/maps/search/?api=1&query=Pier%20Boa"
+ },
+ {
+  "id": "K12e",
+  "name": "K panel: repeat organizer is not double-counted as new organizer",
+  "pass": true,
+  "detail": "3 กลุ่ม (ไม่ซ้ำ group_id) 1 เปิดลิงก์ (ไม่ซ้ำต่อกลุ่ม) 0 เข้าร่วม (ไม่ซ้ำ) 1 ผู้จัดใหม่ (ไม่ซ้ำอุปกรณ์)"
+ },
+ {
+  "id": "K15a",
+  "name": "service worker controls the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K15b",
+  "name": "after a 404 navigation, offline reload still shows the app (not \"Error 404\")",
+  "pass": true,
+  "detail": "KinNai MVP1 Prototype  ต้นแบบคลิกได้ ติดตั้งลงมือถือได้แบบ PWA (D-024) ปรับตาม D"
+ },
+ {
+  "id": "K15c",
+  "name": "cache version bumped and fonts precached",
+  "pass": true,
+  "detail": "kinnai-shell-v3"
+ },
+ {
+  "id": "K20c",
+  "name": "all interactive targets >= 44px (Kampai create screen, 390px)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K20d",
+  "name": "primary button text contrast >= 4.5:1",
+  "pass": true,
+  "detail": "4.58:1"
+ },
+ {
+  "id": "K20e",
+  "name": "no horizontal overflow on the vote screen at 390px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "K20f",
+  "name": "last vote button is not covered by the sticky bar after scrolling to end",
+  "pass": true,
+  "detail": "{\"lastBottom\":470,\"ctaTop\":633}"
+ },
+ {
+  "id": "ERR",
+  "name": "no JS errors or dialogs during the run",
+  "pass": true,
+  "detail": ""
+ }
+]

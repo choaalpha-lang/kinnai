@@ -1,6 +1,6 @@
 /* KinNai service worker: caches the app shell so the app opens offline.
    Bump CACHE when any shell file changes. */
-const CACHE = 'kinnai-shell-v2';
+const CACHE = 'kinnai-shell-v3';
 const SHELL = [
   './',
   'index.html',
@@ -10,7 +10,7 @@ const SHELL = [
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png'
-];
+].concat(['thai','latin'].reduce((a, s) => a.concat([400, 500, 600, 700].map((w) => `fonts/prompt-${s}-${w}-normal.woff2`)), []));
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -34,8 +34,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('index.html', copy));
+          // Only a successful page may replace the cached shell (a 404 must never overwrite it).
+          if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('index.html', copy)); }
           return res;
         })
         .catch(() => caches.match('index.html').then((r) => r || caches.match('./')))

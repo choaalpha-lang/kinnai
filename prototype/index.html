@@ -12,7 +12,6 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 window.__KINNAI_PWA=true;
@@ -21,27 +20,36 @@ else{window.__KINNAI_SW='not supported'}
 </script>
 </head><body>
 <style>
+/* Fonts: self-hosted Prompt (SIL OFL), no third-party request (D-028) */
+@font-face{font-family:Prompt;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/prompt-thai-400-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Prompt;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/prompt-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Prompt;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/prompt-thai-500-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Prompt;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/prompt-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Prompt;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/prompt-thai-600-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Prompt;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/prompt-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Prompt;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/prompt-thai-700-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Prompt;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/prompt-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Layout: phone-sized app on the left, founder review console on the right; stacks to one column on narrow screens. */
 :root{
   --bg:#f2e8dd; --cream:#fff8f0; --paper:#ffffff; --ink:#252525; --muted:#71685f; --line:#ecdfd3;
-  --coral:#e64b35; --coral-soft:#fff0e7; --coral-text:#ae3e24; --on-coral:#ffffff;
+  --coral:#e64b35; --coral-btn:#d2432e; --coral-soft:#fff0e7; --coral-text:#ae3e24; --on-coral:#ffffff;
   --mango:#ffb34d; --mango-soft:#fff3dc; --mango-text:#7a5412;
-  --green:#27866d; --green-soft:#e6f4ee; --bezel:#252525; --log-bg:#1d1a18; --log-fg:#f1e9e0; --log-dim:#a99c8f;
-  --font:Prompt,"Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --green:#27866d; --green-text:#1f6b57; --green-soft:#e6f4ee; --bezel:#252525; --log-bg:#1d1a18; --log-fg:#f1e9e0; --log-dim:#a99c8f;
+  --font:Prompt,"Noto Sans Thai","Thonburi","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#15110e; --cream:#211b17; --paper:#2b241f; --ink:#f6ede4; --muted:#b5a89a; --line:#40352c;
-  --coral:#ee5d47; --coral-soft:#43241c; --coral-text:#ffb4a3; --on-coral:#ffffff;
+  --coral:#ee5d47; --coral-btn:#c0402c; --coral-soft:#43241c; --coral-text:#ffb4a3; --on-coral:#ffffff;
   --mango:#ffb34d; --mango-soft:#3d2f17; --mango-text:#ffd08f;
-  --green:#4fb597; --green-soft:#1c3830; --bezel:#050404; --log-bg:#0e0c0a; --log-fg:#f1e9e0; --log-dim:#9c8f82;
+  --green:#4fb597; --green-text:#4fb597; --green-soft:#1c3830; --bezel:#050404; --log-bg:#0e0c0a; --log-fg:#f1e9e0; --log-dim:#9c8f82;
   color-scheme:dark } }
 :root[data-theme="dark"]{
   --bg:#15110e; --cream:#211b17; --paper:#2b241f; --ink:#f6ede4; --muted:#b5a89a; --line:#40352c;
-  --coral:#ee5d47; --coral-soft:#43241c; --coral-text:#ffb4a3; --on-coral:#ffffff;
+  --coral:#ee5d47; --coral-btn:#c0402c; --coral-soft:#43241c; --coral-text:#ffb4a3; --on-coral:#ffffff;
   --mango:#ffb34d; --mango-soft:#3d2f17; --mango-text:#ffd08f;
-  --green:#4fb597; --green-soft:#1c3830; --bezel:#050404; --log-bg:#0e0c0a; --log-fg:#f1e9e0; --log-dim:#9c8f82;
+  --green:#4fb597; --green-text:#4fb597; --green-soft:#1c3830; --bezel:#050404; --log-bg:#0e0c0a; --log-fg:#f1e9e0; --log-dim:#9c8f82;
   color-scheme:dark }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6}
@@ -54,7 +62,7 @@ button{cursor:pointer}
 .head h1 span{color:var(--coral)}
 .head p{margin:2px 0 0;color:var(--muted);font-size:13px;max-width:60ch}
 .badge{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--mango-soft);color:var(--mango-text);white-space:nowrap}
-.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.green{background:var(--green-soft);color:var(--green-text)}
 .badge.coral{background:var(--coral-soft);color:var(--coral-text)}
 .cols{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start}
 
@@ -63,7 +71,7 @@ button{cursor:pointer}
 .appbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px 8px}
 .logo{font-weight:700;font-size:20px;color:var(--coral);letter-spacing:-.5px}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--paper)}
-.lang button{border:0;background:none;padding:3px 11px;font-size:12px;font-weight:600;color:var(--muted)}
+.lang button{border:0;background:none;min-width:44px;min-height:44px;padding:3px 11px;font-size:12px;font-weight:600;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
 .screen{flex:1;overflow-y:auto;padding:6px 18px 20px;display:flex;flex-direction:column;gap:14px;min-height:0}
 .tabbar{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--paper)}
@@ -76,14 +84,14 @@ h3{font-size:15px;margin:0;line-height:1.4}
 .field{display:flex;flex-direction:column;gap:6px}
 .label{font-size:12px;color:var(--muted);font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:7px 12px;font-size:13px;font-weight:500}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:11px;min-height:44px;padding:9px 14px;font-size:13px;font-weight:500}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-.btn{border:0;background:var(--coral);color:var(--on-coral);border-radius:13px;padding:12px 16px;font-weight:600;font-size:15px;text-align:center;text-decoration:none;display:block;width:100%}
+.btn{border:0;background:var(--coral-btn);color:var(--on-coral);border-radius:13px;min-height:44px;padding:12px 16px;font-weight:600;font-size:15px;text-align:center;text-decoration:none;display:block;width:100%}
 .btn.dark{background:var(--ink);color:var(--cream)}
 .btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
-.btn.small{padding:8px 12px;font-size:13px;width:auto;display:inline-block}
+.btn.small{min-height:44px;padding:10px 14px;font-size:13px;width:auto;display:inline-block}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.link{border:0;background:none;color:var(--coral-text);font-weight:600;font-size:13px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.link{border:0;background:none;color:var(--coral-text);font-weight:600;font-size:13px;min-height:44px;padding:10px 4px;text-decoration:underline;text-underline-offset:3px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
 .card.top{border-color:var(--coral);box-shadow:0 6px 20px rgba(230,75,53,.12)}
 .rhead{display:flex;gap:12px;align-items:flex-start}
@@ -95,7 +103,7 @@ h3{font-size:15px;margin:0;line-height:1.4}
 .reasons li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
 .notice{background:var(--mango-soft);color:var(--mango-text);border-radius:12px;padding:10px 12px;font-size:13px}
 .notice.coral{background:var(--coral-soft);color:var(--coral-text)}
-.notice.green{background:var(--green-soft);color:var(--green)}
+.notice.green{background:var(--green-soft);color:var(--green-text)}
 .state{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding:36px 8px}
 .state .big{font-size:52px;line-height:1}
 .skel{height:118px;border-radius:var(--r);background:linear-gradient(90deg,var(--line) 25%,var(--paper) 50%,var(--line) 75%);background-size:200% 100%;animation:sh 1.1s linear infinite}
@@ -103,8 +111,8 @@ h3{font-size:15px;margin:0;line-height:1.4}
 @media (prefers-reduced-motion: reduce){.skel{animation:none}}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.split{justify-content:space-between}
-.tty{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--green)}
-.tty.over{color:var(--coral)}
+.tty{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--green-text)}
+.tty.over{color:var(--coral-text)}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:0;padding:0;font-size:10.5px;color:var(--muted);text-align:center}
 .steps li{border-top:4px solid var(--line);padding-top:4px}
 .steps li.on{border-color:var(--coral);color:var(--ink);font-weight:600}
@@ -116,7 +124,7 @@ h3{font-size:15px;margin:0;line-height:1.4}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
 .bar>b{display:block;height:100%;background:var(--coral);border-radius:9px;transition:width .3s}
 .bar.green>b{background:var(--green)}
-.input{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 12px;width:100%}
+.input{border:1px solid var(--line);background:var(--paper);border-radius:11px;min-height:44px;padding:9px 12px;width:100%}
 .kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
 .kv:last-child{border-bottom:0}
 .kv span:first-child{color:var(--muted)}
@@ -148,7 +156,8 @@ h3{font-size:15px;margin:0;line-height:1.4}
   .phone{position:static;height:auto;min-height:640px;border-width:0;border-radius:22px;border:1px solid var(--line);max-width:460px;width:100%;margin:0 auto}
   .screen{overflow:visible}
 }
-.cd{font-weight:700;font-variant-numeric:tabular-nums;color:var(--coral)}
+.cd{font-weight:700;font-variant-numeric:tabular-nums;color:var(--coral-text)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ktab{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
 .ktab div{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .ktab b{font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -175,6 +184,7 @@ body.appmode .screen{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrollin
     </div>
     <span class="badge">ข้อมูลจำลอง · ยังไม่ใช่ระบบจริง</span>
   </header>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
   <div class="cols">
     <div class="phone" id="phone"></div>
     <aside class="console" id="console"></aside>
@@ -213,7 +223,11 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){re
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 var P=Object.assign({lang:'th',auth:null,authDismissedAt:null,installDismissed:false,bud:'b2',cui:'any',rad:2,liked:[],disliked:[],hist:[],groups:[]},load());
 var S={tab:'kampai',screen:'home',scenario:'normal',loc:'granted',inApp:false,pov:false,area:null,t0:null,tc:null,decision:null,list:[],seen:[],note:null,fb:null,fbr:null,sid:0,confirmDel:false,offer:{step:null,msg:null},offerKey:null,meOffer:false,fromPov:false};
-var M={groups:0,opened:0,joined:0,newOrg:0,cta:0};
+var M={cta:0,g:{},o:{},j:{},n:{}};
+function mk(set,key){M[set][key]=1}
+function cnt(set){return Object.keys(M[set]).length}
+function did(){if(!P.did){P.did='d'+Math.random().toString(36).slice(2,8);save()}return P.did}
+function say(m){var e=document.getElementById('live');if(e){e.textContent='';setTimeout(function(){e.textContent=m},30)}}
 var DAY7=7*24*3600*1000,FIVE=5*60*1000;
 /* ---------- PWA: install to phone ---------- */
 var q=new URLSearchParams(location.search);
@@ -221,11 +235,12 @@ var IN={deferred:null,installed:false,logged:false};
 function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 function realInApp(){return /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent)}
+function inApp(){return S.inApp||realInApp()}
 function pwaOn(){return !!window.__KINNAI_PWA}
 function setMode(){var app=!S.review&&(isStandalone()||q.get('app')==='1'||innerWidth<=600);document.body.classList.toggle('appmode',app)}
 var K=newK(),PV=null;
 var cov={},log=[],T0=Date.now();
-function newK(){return {step:0,name:'มื้อเที่ยงทีม Product',bud:P.bud,area:'asok',opened:0,joined:0,answered:0,my:[P.cui==='any'?'noodle':P.cui],short:[],votes:{},mine:null,t0:null,tc0:null,tty:null,e2e:null,winner:null,tie:false,tied:[],noResult:false,dlWarn:false,deadline:null,tieDeadline:null,abst:0,run:Date.now()+Math.random(),copy:null,src:S&&S.fromPov?'g_pov':null,remind:false}}
+function newK(){return {step:0,name:'มื้อเที่ยงทีม Product',bud:P.bud,area:'asok',opened:0,joined:0,answered:0,late:0,unsure:false,fitN:0,my:[P.cui==='any'?'noodle':P.cui],short:[],votes:{},mine:null,t0:null,tc0:null,tty:null,e2e:null,winner:null,tie:false,tied:[],noResult:false,dlWarn:false,deadline:null,tieDeadline:null,abst:0,run:Date.now()+Math.random(),copy:null,src:S&&S.fromPov?'g_pov':null,remind:false}}
 function L(th,en){return P.lang==='th'?th:en}
 function nm(o){return P.lang==='th'?o.th:o.en}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -260,7 +275,9 @@ function search(reroll){
     ev('shortlist_shown',{count:list.length,ids:list.map(function(r){return r.id})});render();
   },S.scenario==='slow'?2800:650);
 }
-function mapUrl(r,area){var a=by(AREAS,area||S.area||'asok');return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(cu(r.c).en+' restaurant near '+a.en+' Bangkok')}
+function mapUrl(r,area){var a=by(AREAS,area||S.area||'asok');return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.en+' '+a.en+' Bangkok')}
+function resultText(name,r,area){return name+' → '+nm(r)+' ('+nm(by(AREAS,area))+' · '+travel(r)+' · ฿'+r.p+L('/คน','/person')+')\n'+L('แผนที่: ','Map: ')+mapUrl(r,area)+'\n'+L('ตัดสินใจกับ KinNai: ','Decided with KinNai: ')+'https://kinnai.example/k/7QF2'}
+function shareOut(text,title,chan,gid_,done){var o={group_id:gid_,channel:chan};if(navigator.share){o.channel='web_share';navigator.share({title:title,text:text}).then(function(){done(L('แชร์แล้ว','Shared'))},function(){done(L('ยกเลิกการแชร์','Share cancelled'))})}else{o.channel='copy';copy(text,done)}return o}
 
 /* ---------- kampai logic (organizer) ---------- */
 function kMembers(){return 1+K.joined}
@@ -268,16 +285,20 @@ function kVoted(){return Object.keys(K.votes).length+(K.mine?1:0)}
 function kShort(){var b=by(BUD,K.bud),resp=FRIENDS.slice(0,K.opened).filter(function(f){return !f.silent&&!f.ghost});
   return R.filter(function(r){return r.p<=b.max&&r.d<=3}).map(function(r){var m=(K.my.indexOf(r.c)>=0||K.my.indexOf(r.c2)>=0?1:0);resp.forEach(function(f){if(f.likes.indexOf(r.c)>=0||f.likes.indexOf(r.c2)>=0)m++});return {r:r,m:m}}).sort(function(a,b){return b.m-a.m||b.r.s-a.r.s}).slice(0,4)}
 function kTally(){var t={};K.short.forEach(function(x){t[x.r.id]=0});Object.keys(K.votes).forEach(function(k){t[K.votes[k]]++});if(K.mine)t[K.mine]++;return t}
+function gid(){return 'g'+K.run.toFixed(0).slice(-4)}
 function kClose(by_){
   var t=kTally(),max=-1,tied=[];K.short.forEach(function(x){var v=t[x.r.id];if(v>max){max=v;tied=[x.r.id]}else if(v===max)tied.push(x.r.id)});
   K.tie=tied.length>1;K.tied=tied;K.winner=K.tie?null:tied[0];K.abst=kMembers()-kVoted();K.step=3;K.noResult=false;
-  ev('group_vote_closed',{group_id:'g'+K.run.toFixed(0).slice(-4),votes:t,tie:K.tie,abstained:K.abst,closed_by:by_});
-  if(K.tie){K.tieDeadline=Date.now()+FIVE;K.remind=true;ev('group_tie_reminder_shown',{group_id:'g'+K.run.toFixed(0).slice(-4)})}
+  ev('group_vote_closed',{group_id:gid(),votes:t,tie:K.tie,abstained:K.abst,closed_by:by_});
+  say(K.tie?L('คะแนนเท่ากัน รอผู้จัดเลือก','Tied. Waiting for the organizer.'):L('โหวตปิดแล้ว มีผู้ชนะ','Voting closed. We have a winner.'));
+  if(K.tie){K.tieDeadline=Date.now()+FIVE;K.remind=true;ev('group_tie_reminder_shown',{group_id:gid()})}
 }
-function kSchedule(){var run=K.run;FRIENDS.slice(0,K.opened).forEach(function(f,i){if(f.silent||f.ghost)return;setTimeout(function(){if(K.run!==run||K.step!==2)return;var pick=K.short[0].r.id;for(var j=0;j<K.short.length;j++){var r=K.short[j].r;if(f.likes.indexOf(r.c)>=0||f.likes.indexOf(r.c2)>=0){pick=r.id;break}}K.votes[f.n]=pick;ev('group_vote_cast',{member:'synthetic_'+(i+1),is_change:false});render()},900*(i+1))})}
-function kJoin(){var run=K.run;FRIENDS.forEach(function(f,i){setTimeout(function(){if(K.run!==run)return;K.opened=Math.max(K.opened,i+1);M.opened++;ev('group_link_opened',{member_pseudo_id:'m'+(i+1),is_new_pseudo_id:true,is_existing_kinnai_user:false,in_app_browser:S.inApp});
-  if(!f.ghost){K.joined++;M.joined++;ev('group_joined',{member_pseudo_id:'m'+(i+1)});if(!f.silent){K.answered++;ev('group_preference_set',{member_pseudo_id:'m'+(i+1),cuisine_count:f.likes.length})}}
-  if(K.step===1&&!S.pov)render();M.dirty=1},700*(i+1))})}
+function friendVote(f,i,run,delay){setTimeout(function(){if(K.run!==run||K.step!==2)return;var pick=K.short[0].r.id;for(var j=0;j<K.short.length;j++){var r=K.short[j].r;if(f.likes.indexOf(r.c)>=0||f.likes.indexOf(r.c2)>=0){pick=r.id;break}}K.votes[f.n]=pick;ev('group_vote_cast',{group_id:gid(),member_pseudo_id:'m'+(i+1),is_change:false,late_joiner:i>=K.startOpened});say(L('มีคนโหวตเพิ่ม โหวตแล้ว '+kVoted()+' จาก '+kMembers()+' คน','Another vote. '+kVoted()+' of '+kMembers()+' voted.'));render()},delay)}
+function kSchedule(){var run=K.run;FRIENDS.slice(0,K.opened).forEach(function(f,i){if(f.silent||f.ghost)return;friendVote(f,i,run,900*(i+1))})}
+function kJoin(){var run=K.run;FRIENDS.forEach(function(f,i){setTimeout(function(){if(K.run!==run)return;K.opened=Math.max(K.opened,i+1);mk('o',gid()+':m'+(i+1));ev('group_link_opened',{group_id:gid(),member_pseudo_id:'m'+(i+1),is_new_pseudo_id:true,is_existing_kinnai_user:false,in_app_browser:inApp()});
+  if(!f.ghost){K.joined++;mk('j',gid()+':m'+(i+1));ev('group_joined',{group_id:gid(),member_pseudo_id:'m'+(i+1)});if(!f.silent){K.answered++;ev('group_preference_set',{group_id:gid(),member_pseudo_id:'m'+(i+1),cuisine_count:f.likes.length})}
+    if(K.step===2&&!f.silent){K.late++;friendVote(f,i,run,1200)}}
+  if((K.step===1||K.step===2)&&!S.pov)render();M.dirty=1},700*(i+1))})}
 
 /* ---------- login offer (after a decision) ---------- */
 function offerAllowed(force){if(P.auth)return false;if(force)return true;return !(P.authDismissedAt&&Date.now()-P.authDismissedAt<DAY7)}
@@ -285,15 +306,15 @@ function vOffer(trigger,force){
   if(P.auth){return S.justSaved?'<div class="notice green">'+L('บันทึกแล้ว ครั้งหน้าข้อมูลของคุณจะตามไปทุกเครื่อง','Saved. Your data will follow you to any device.')+'</div>':''}
   if(!offerAllowed(force))return '';
   var key=trigger+':'+(trigger==='post_decision_solo'?S.sid:K.run);
-  if(S.offerKey!==key){S.offerKey=key;ev('auth_screen_shown',{trigger:trigger,in_app_browser:S.inApp})}
+  if(S.offerKey!==key){S.offerKey=key;ev('auth_screen_shown',{trigger:trigger,in_app_browser:inApp()})}
   var h='<div class="card"><h3>'+L('บันทึกไว้จัดครั้งหน้า','Save this for next time')+'</h3><p class="sub">'+L('เข้าสู่ระบบแล้วกลุ่มและความชอบของคุณจะตามไปทุกเครื่อง ข้ามได้ ไม่กระทบผลที่ได้','Sign in to keep your groups and preferences on every device. Optional. Your result is unaffected.')+'</p>';
   if(S.offer.msg)h+='<div class="notice coral">'+S.offer.msg+'</div>';
-  if(S.inApp){
+  if(inApp()){
     h+='<div class="notice">'+L('คุณเปิดจากแอปแชต (เช่น LINE) Google ไม่อนุญาตให้เข้าสู่ระบบในหน้าต่างนี้ ต้องเปิดใน Safari/Chrome ข้อมูลที่ทำไว้ในหน้านี้จะไม่ตามไป','You opened this inside a chat app (e.g. LINE). Google does not allow sign-in here. Open it in Safari/Chrome. What you did here will not follow you.')+'</div><button class="btn" data-act="openext">'+L('เปิดใน Safari/Chrome','Open in Safari/Chrome')+'</button>';
   }else if(S.offer.step){var n=PROV[S.offer.step];
     h+='<div class="card"><span class="badge" style="align-self:flex-start">'+L('จำลองหน้ายืนยันของ '+n,'Simulated '+n+' prompt')+'</span><h3>'+L('ใช้บัญชี '+n+' กับ KinNai','Use your '+n+' account with KinNai')+'</h3><p class="sub">'+L('KinNai ได้รับเฉพาะรหัสบัญชีและชื่อที่แสดง ไม่ขออีเมลหรือเบอร์โทร','KinNai receives only an account ID and display name. No email or phone number.')+'</p><button class="btn" data-act="authok">'+(S.offer.step==='apple'?L('ยืนยันด้วย Face ID','Confirm with Face ID'):L('ดำเนินการต่อ','Continue'))+'</button><button class="btn ghost" data-act="authno">'+L('ยกเลิก','Cancel')+'</button></div>';
   }else{
-    h+='<button class="btn dark" data-act="offerauth" data-v="apple">'+L('ดำเนินการต่อด้วย Apple','Continue with Apple')+'</button><button class="btn ghost" data-act="offerauth" data-v="google">'+L('ดำเนินการต่อด้วย Google','Continue with Google')+'</button><p class="sub" style="text-align:center;font-size:12px">'+L('เมื่อเข้าสู่ระบบ ถือว่าคุณรับทราบประกาศความเป็นส่วนตัว','By signing in you acknowledge the privacy notice.')+'</p>';
+    var ord=isIOS()?['apple','google']:['google','apple'];ord.forEach(function(k,ix){h+='<button class="btn'+(ix?' ghost':' dark')+'" data-act="offerauth" data-v="'+k+'">'+L('ดำเนินการต่อด้วย '+PROV[k],'Continue with '+PROV[k])+'</button>'});h+='<p class="sub" style="text-align:center;font-size:12px">'+L('เมื่อเข้าสู่ระบบ ถือว่าคุณรับทราบประกาศความเป็นส่วนตัว','By signing in you acknowledge the privacy notice.')+'</p>';
   }
   if(!force)h+='<button class="link" data-act="authlater" style="align-self:center">'+L('ไว้ทีหลัง','Not now')+'</button>';
   return h+'</div>'}
@@ -335,7 +356,6 @@ function vDone(){
   h+='<button class="btn ghost" data-act="new">'+L('เริ่มมื้อใหม่','Start a new meal')+'</button>';
   h+='<button class="link" data-act="dup" style="align-self:center">'+L('จำลองการกดยืนยันซ้ำ','Simulate a duplicate confirm')+'</button>';
   return h}
-function memberRow(f,joined){return '<div class="member"><div class="av">'+esc(nm({th:f.n,en:f.en}).charAt(0))+'</div><span>'+esc(nm({th:f.n,en:f.en}))+'</span>'+(f.ghost?'<span class="badge">'+L('เปิดลิงก์แล้ว ยังไม่เข้าร่วม','Opened, not joined')+'</span>':f.silent?'<span class="badge">'+L('เข้าร่วมแล้ว ยังไม่ตอบ','Joined, no reply')+'</span>':'<span class="meta">'+f.likes.map(function(c){return cu(c).e}).join(' ')+'</span>')+'</div>'}
 function vOffline(){return navigator.onLine===false?'<div class="notice">'+L('ออฟไลน์อยู่ ใช้ต้นแบบต่อได้ แต่ปุ่มแผนที่ต้องใช้อินเทอร์เน็ต','You are offline. The prototype still works; map links need internet.')+'</div>':''}
 function vInstall(dismissible){
   if(!pwaOn()||isStandalone()||IN.installed)return '';
@@ -363,16 +383,19 @@ function vKampai(){
     h+=vInstall(true);
   }else if(K.step===1){
     h+='<div class="card"><span class="label">'+L('ลิงก์ชวนเพื่อน (ตัวอย่าง ใช้งานจริงไม่ได้ หมดอายุใน 24 ชั่วโมง)','Invite link (example, not live, expires in 24 hours)')+'</span><b style="word-break:break-all">kinnai.example/k/7QF2</b><div class="row"><button class="btn small ghost" data-act="kcopy">'+L('คัดลอกลิงก์','Copy link')+'</button><button class="btn small ghost" data-act="kshare">'+L('แชร์เข้าแชต','Share to chat')+'</button><button class="btn small ghost" data-act="povstart">'+L('ลองเปิดลิงก์เป็นเพื่อน','Open as a friend')+'</button></div>'+(K.copy?'<span class="sub">'+K.copy+'</span>':'')+'</div>';
-    if(S.inApp)h+='<div class="notice">'+L('คุณเปิดจากแอปแชต เพื่อนที่เปิดลิงก์ในแอปแชตโหวตได้ครบโดยไม่ต้อง login','You are inside a chat app. Friends opening the link there can vote without signing in.')+'</div>';
-    h+='<div class="card"><h3>'+esc(K.name)+' · '+kMembers()+L(' คนเข้าร่วมแล้ว',' joined')+'</h3><div><div class="member"><div class="av">'+L('คุณ','Me').charAt(0)+'</div><span>'+L('คุณ (ผู้จัด)','You (organizer)')+'</span><span class="meta">'+K.my.map(function(c){return cu(c).e}).join(' ')+'</span></div>'+FRIENDS.slice(0,K.opened).map(function(f){return memberRow(f)}).join('')+'</div>'+(K.opened<FRIENDS.length?'<p class="sub">'+L('กำลังรอเพื่อนเปิดลิงก์...','Waiting for friends to open the link...')+'</p>':'')+'</div>';
+    if(inApp())h+='<div class="notice">'+L('คุณเปิดจากแอปแชต เพื่อนที่เปิดลิงก์ในแอปแชตโหวตได้ครบโดยไม่ต้อง login','You are inside a chat app. Friends opening the link there can vote without signing in.')+'</div>';
+    var pc={};K.my.forEach(function(c){pc[c]=(pc[c]||0)+1});FRIENDS.slice(0,K.opened).forEach(function(f){if(!f.ghost&&!f.silent)f.likes.forEach(function(c){pc[c]=(pc[c]||0)+1})});
+    h+='<div class="card"><h3>'+esc(K.name)+' · '+kMembers()+L(' คนเข้าร่วมแล้ว',' joined')+'</h3><div role="status" aria-live="polite"><div class="kv"><span>'+L('ตอบแล้ว (รวมคุณ)','Answered (including you)')+'</span><span>'+(K.answered+1)+L(' คน',' people')+'</span></div><div class="kv"><span>'+L('เข้าร่วมแล้วแต่ยังไม่ตอบ','Joined, not answered yet')+'</span><span>'+(K.joined-K.answered)+L(' คน',' people')+'</span></div><div class="kv"><span>'+L('เปิดลิงก์แต่ยังไม่เข้าร่วม','Opened the link, not joined')+'</span><span>'+(K.opened-K.joined)+L(' คน',' people')+'</span></div>'+(Object.keys(pc).length?'<div class="kv"><span>'+L('แนวที่อยากกิน','Cravings')+'</span><span>'+Object.keys(pc).map(function(c){return cu(c).e+'×'+pc[c]}).join(' ')+'</span></div>':'')+'</div><p class="sub">'+L('คุณเห็นเฉพาะจำนวน ไม่เห็นชื่อหรือว่าใครยังไม่ตอบ (D-027)','You see counts only, not names or who has not answered (D-027).')+'</p>'+(K.opened<FRIENDS.length?'<p class="sub">'+L('กำลังรอเพื่อนเปิดลิงก์...','Waiting for friends to open the link...')+'</p>':'')+'</div>';
     h+='<div class="field"><span class="label">'+L('คุณอยากกินแนวไหน เลือกได้หลายอย่าง','What do you feel like? Pick any')+'</span>'+chips('kmy',CUIS.slice(1),K.my)+'</div>';
     h+='<div class="cta"><button class="btn" data-act="kstart"'+(K.my.length&&K.answered>=1?'':' disabled')+'>'+L('เริ่มโหวต','Start voting')+'</button><p class="sub" style="text-align:center;font-size:12px">'+L('ต้องมีผู้ตอบอย่างน้อย 2 คนรวมคุณ · เริ่มจับเวลา Group Time to Yes ตรงนี้ · ปิดโหวตอัตโนมัติใน 5 นาที','Needs at least 2 answers including you · Group Time to Yes starts here · Voting auto-closes in 5 minutes')+'</p></div>';
   }else if(K.step===2){
     var t=kTally(),voted=kVoted(),mem=kMembers();
-    h+='<div class="row split"><h3>'+L('โหวตร้านที่อยากไป','Vote for a place')+'</h3><span class="meta">'+L('ปิดใน ','Closes in ')+'<span class="cd" id="cdVote">'+mmss(Math.max(0,K.deadline-Date.now()))+'</span></span></div>';
-    if(K.dlWarn)h+='<div class="notice">'+L('ถึงเวลาแล้วแต่มีเสียงน้อยกว่า 2 จึงไม่ปิดอัตโนมัติ ขยายเวลาหรือยกเลิกได้','Time is up but fewer than 2 voices, so it did not auto-close.')+'</div>';
-    K.short.forEach(function(x){var r=x.r,v=t[r.id];h+='<article class="card"><div class="rhead"><div class="thumb">'+cu(r.c).e+'</div><div><h3>'+esc(nm(r))+'</h3><div class="meta">฿'+r.p+L('/คน','/person')+' · '+dist(r)+' · '+L('ตรงใจ ','Fits ')+x.m+'/'+mem+L(' คน',' people')+'</div></div></div><div class="row"><div class="bar" style="flex:1"><b style="width:'+Math.min(100,v/mem*100)+'%"></b></div><span class="meta">'+v+L(' เสียง',' votes')+'</span></div><button class="btn small '+(K.mine===r.id?'':'ghost')+'" data-act="kvote" data-v="'+r.id+'">'+(K.mine===r.id?L('คุณโหวตร้านนี้','Your vote'):L('โหวตร้านนี้','Vote'))+'</button></article>'});
-    h+='<p class="sub">'+L('โหวตแล้ว '+voted+' จาก '+mem+' คน ผู้ที่ยังไม่โหวตเมื่อปิดนับเป็นงดออกเสียง · ต้นแบบ: โหวตร้านสุดท้ายในรายการเพื่อให้คะแนนเสมอ','Voted '+voted+' of '+mem+'. Non-voters count as abstaining when closed. Prototype tip: vote for the last place to force a tie.')+'</p>';
+    h+='<div class="row split"><h3>'+L('โหวตร้านที่อยากไป','Vote for a place')+'</h3><span class="meta">'+L('ปิดใน ','Closes in ')+'<span class="cd" id="cdVote" role="timer">'+mmss(Math.max(0,K.deadline-Date.now()))+'</span></span></div>';
+    if(K.dlWarn)h+='<div class="notice coral" role="alert"><b>'+L('ถึงเวลาแล้วแต่มีเสียงไม่ถึง 2 กลุ่มจะไม่ปิดเอง','Time is up with fewer than 2 voices. The group will not close by itself.')+'</b><br>'+L('ขยายเวลาหรือยกเลิกกลุ่มได้ (D-025)','Extend the time or cancel the group (D-025).')+'<div style="height:8px"></div><button class="btn small" data-act="kext">'+L('ขยายเวลาอีก 5 นาที','Extend by 5 minutes')+'</button></div>';
+    if(K.late>0)h+='<div class="notice green">'+L('มี '+K.late+' คนเข้าร่วมหลังเริ่มโหวต โหวตจากรายการเดิมได้ รายการไม่เปลี่ยน','This many joined after voting started: '+K.late+'. They vote from the same list; the list does not change.')+'</div>';
+    K.short.forEach(function(x){var r=x.r,v=t[r.id],on=K.mine===r.id;h+='<article class="card"><div class="rhead"><div class="thumb">'+cu(r.c).e+'</div><div><h3>'+esc(nm(r))+'</h3><div class="meta">฿'+r.p+L('/คน','/person')+' · '+dist(r)+' · '+L('ตรงใจ ','Fits ')+x.m+L(' จาก '+K.fitN+' คนที่ตอบตอนเริ่ม',' of '+K.fitN+' who answered at start')+'</div></div></div><div class="row"><div class="bar" style="flex:1"><b style="width:'+Math.min(100,v/mem*100)+'%"></b></div><span class="meta">'+v+L(' เสียง',' votes')+'</span></div><button class="btn small '+(on?'':'ghost')+'" data-act="kvote" data-v="'+r.id+'" aria-pressed="'+on+'" aria-label="'+esc(L((on?'คุณโหวต ':'โหวต ')+r.th,(on?'Your vote: ':'Vote for ')+r.en))+'">'+(on?L('คุณโหวตร้านนี้ (เปลี่ยนได้)','Your vote (can change)'):L('โหวตร้านนี้','Vote'))+'</button></article>'});
+    h+='<button class="btn small ghost" data-act="kunsure" aria-pressed="'+K.unsure+'">'+(K.unsure?L('คุณเลือก: ยังไม่แน่ใจ (งดออกเสียง)','You chose: not sure (abstain)'):L('ยังไม่แน่ใจ / ไม่มีร้านที่กินได้','Not sure / nothing works for me'))+'</button>';
+    h+='<p class="sub" role="status" aria-live="polite">'+L('โหวตแล้ว '+voted+' จาก '+mem+' คน เปลี่ยนเสียงได้จนกว่าจะปิด "ยังไม่แน่ใจ" และคนที่ไม่ตอบนับเป็นงดออกเสียง · ต้นแบบ: โหวตร้านสุดท้ายในรายการเพื่อให้คะแนนเสมอ','Voted '+voted+' of '+mem+'. You can change your vote until it closes. "Not sure" and non-voters count as abstaining. Prototype tip: vote for the last place to force a tie.')+'</p>';
     h+='<div class="cta"><button class="btn" data-act="kclose"'+(voted>=2?'':' disabled')+'>'+L('ปิดโหวตและสรุปผล','Close voting')+'</button></div>';
   }else if(K.step===3){
     var w=K.winner?by(R,K.winner):null;
@@ -380,7 +403,7 @@ function vKampai(){
       h+='<div class="notice coral"><b>'+L('กลุ่มปิดโดยไม่มีผล','Group closed with no result')+'</b><br>'+L('คะแนนเท่ากันและผู้จัดไม่ได้เลือกภายใน 5 นาที ทุกคนในกลุ่มเห็นข้อความนี้','The vote was tied and the organizer did not choose within 5 minutes. Everyone in the group sees this.')+'</div><button class="btn" data-act="kback">'+L('เริ่มโหวตใหม่','Start a new vote')+'</button>';
     }else if(!w){
       h+='<div class="notice coral"><b>'+L('เตือนผู้จัด: คะแนนเท่ากัน ทุกคนกำลังรอคุณเลือก','Reminder: tied vote. Everyone is waiting for you to choose.')+'</b><br>'+L('เลือกภายใน ','Choose within ')+'<span class="cd" id="cdTie">'+mmss(Math.max(0,K.tieDeadline-Date.now()))+'</span>'+L(' ถ้าไม่เลือก กลุ่มจะปิดโดยไม่มีผลและเริ่มโหวตใหม่ได้',' or the group closes with no result and you can vote again.')+'</div>';
-      K.tied.forEach(function(id){var r=by(R,id);h+=rCard(r,1,'<button class="btn" data-act="kpick" data-v="'+r.id+'">'+L('เลือกร้านนี้','Choose this place')+'</button>')});
+      K.tied.forEach(function(id){var r=by(R,id);h+=rCard(r,1,'<button class="btn" data-act="kpick" data-v="'+r.id+'">'+L('เลือกและยืนยันร้านนี้','Choose and confirm this place')+'</button>')});
       h+='<button class="btn ghost" data-act="kback">'+L('เริ่มโหวตใหม่','Vote again')+'</button>';
     }else{
       h+=rCard(w,0,'<div class="meta">'+travel(w)+' · '+L('ย่าน ','Area: ')+nm(by(AREAS,K.area))+'</div>')+'<button class="btn" data-act="kconfirm">'+L('ยืนยันร้านนี้ให้ทั้งกลุ่ม','Confirm for the group')+'</button><button class="btn ghost" data-act="kback">'+L('เริ่มโหวตใหม่','Vote again')+'</button>';
@@ -392,32 +415,41 @@ function vKampai(){
     h+='<a class="btn" data-act="kmap" target="_blank" rel="noopener" href="'+mapUrl(w2,K.area)+'">'+L('เปิดแผนที่','Open in Maps')+' ↗</a><button class="btn ghost" data-act="kcopy2">'+L('แชร์การ์ดสรุปเข้ากลุ่ม','Share result card')+'</button>'+(K.copy?'<span class="sub" style="text-align:center">'+K.copy+'</span>':'');
     h+=vOffer('post_decision_group');
   }
-  if(K.step>0)h+='<button class="link" data-act="kreset" style="align-self:center">'+(K.step===4?L('สร้างนัดใหม่','New group'):L('ยกเลิกนัดนี้','Cancel this group'))+'</button>';
+  if(K.step>0&&K.step<4&&K.confirmCancel)h+='<div class="notice coral" role="alertdialog" aria-label="'+L('ยืนยันยกเลิกนัด','Confirm cancel')+'"><b>'+L('ยกเลิกนัดนี้?','Cancel this group?')+'</b><br>'+L('เพื่อนที่เปิดลิงก์จะเห็นว่ากลุ่มปิดแล้ว และคะแนนที่โหวตไว้จะหายไป','Friends who opened the link will see the group closed, and votes will be lost.')+'<div class="row" style="margin-top:8px"><button class="btn small" data-act="kreset">'+L('ยกเลิกนัด','Cancel group')+'</button><button class="btn small ghost" data-act="kkeep">'+L('กลับไปโหวต','Keep going')+'</button></div></div>';
+  else if(K.step>0)h+='<button class="link" data-act="kreset" style="align-self:center">'+(K.step===4?L('สร้างนัดใหม่','New group'):L('ยกเลิกนัดนี้','Cancel this group'))+'</button>';
   return h}
 
 /* ---------- participant view (no login) ---------- */
 var PVG={name:'ข้าวเที่ยงทีม Ops',org:'พี่หมู',ids:[5,11,8,2],base:{5:1,11:2,8:0,2:1}};
-function newPV(){return {step:0,nick:'',my:[],vote:null,taps:0,result:null,tiebreak:false,run:Math.random()}}
+var PVKEY='kinnai_pov_v1',PVTTL=24*3600*1000;
+function newPV(){return {step:0,my:[],vote:null,unsure:false,taps:0,result:null,tiebreak:false,run:Math.random(),deadline:Date.now()+270000,ct:null,resumed:false}}
+function savePV(){if(!PV)return;try{localStorage.setItem(PVKEY,JSON.stringify({step:PV.step,my:PV.my,vote:PV.vote,unsure:PV.unsure,result:PV.result,tiebreak:PV.tiebreak,deadline:PV.deadline,ts:Date.now()}))}catch(e){}}
+function loadPV(){try{var o=JSON.parse(localStorage.getItem(PVKEY));if(o&&Date.now()-o.ts<PVTTL)return o}catch(e){}return null}
+function clearPV(){try{localStorage.removeItem(PVKEY)}catch(e){}}
 function pvTally(){var t={};PVG.ids.forEach(function(id){t[id]=PVG.base[id]});if(PV.vote)t[PV.vote]++;return t}
+function pvArm(){if(!PV)return;clearTimeout(PV.ct);if(PV.vote||PV.unsure)PV.ct=setTimeout(pvClose,8000)}
+function pvClose(){if(!S.pov||!PV||PV.step!==1)return;clearTimeout(PV.ct);var t=pvTally(),max=-1,tied=[];PVG.ids.forEach(function(id){if(t[id]>max){max=t[id];tied=[id]}else if(t[id]===max)tied.push(id)});PV.tiebreak=tied.length>1;tied.sort(function(a,b){return by(R,b).s-by(R,a).s});PV.result=tied[0];PV.step=3;ev('group_result_viewed',{group_id:'g_pov',viewer:'participant',voted:!!PV.vote,changed_vote:PV.taps>3});savePV();say(L('ผู้จัดปิดโหวตแล้ว ดูผลได้เลย','The organizer closed voting. See the result.'));render()}
 function vPov(){
-  var h='<div class="povbar"><span>'+L('มุมมองเพื่อนที่เปิดลิงก์ (ต้นแบบ)','Friend\'s view of the link (prototype)')+'</span><button class="link" data-act="pexit" style="font-size:11.5px;padding:0">'+L('← กลับไปผู้จัด','← Back to organizer')+'</button></div>';
+  var h='<div class="povbar"><span>'+L('มุมมองเพื่อนที่เปิดลิงก์ (ต้นแบบ)','Friend\'s view of the link (prototype)')+'</span><button class="link" data-act="pexit" style="font-size:11.5px">'+L('← กลับไปผู้จัด','← Back to organizer')+'</button></div>';
   if(PV.step===0){
-    h+='<div class="state" style="padding:18px 0 0"><div class="big">🥂</div><h2>'+esc(PVG.name)+'</h2><p class="sub">'+L('ผู้จัด: '+PVG.org+' · ตอบแล้ว 3 คน · เหลือเวลา 4:30','Organizer: P Moo · 3 answered · 4:30 left')+'</p></div>';
-    if(S.inApp)h+='<div class="notice green">'+L('คุณเปิดจาก LINE ใช้งานได้ครบ ไม่ต้อง login','Opened from LINE. Everything works, no sign-in needed.')+'</div>';
-    h+='<div class="field"><label class="label" for="pnick">'+L('ชื่อเล่น (ไม่บังคับ)','Nickname (optional)')+'</label><input class="input" id="pnick" maxlength="20" placeholder="'+L('เพื่อน #4','Friend #4')+'" value="'+esc(PV.nick)+'"></div>';
+    h+='<div class="state" style="padding:18px 0 0"><div class="big">🥂</div><h2>'+esc(PVG.name)+'</h2><p class="sub">'+L('ผู้จัด: '+PVG.org+' · เหลือเวลา ','Organizer: P Moo · time left ')+'<span class="cd" id="cdP" role="timer">'+mmss(Math.max(0,PV.deadline-Date.now()))+'</span></p></div>';
+    if(inApp())h+='<div class="notice green">'+L('คุณเปิดจาก LINE ใช้งานได้ครบ ไม่ต้อง login','Opened from LINE. Everything works, no sign-in needed.')+'</div>';
+    h+='<p class="sub" style="text-align:center">'+L('ผู้จัดเห็นเฉพาะจำนวนคนที่เข้าร่วม ไม่เห็นชื่อของคุณ (D-027)','The organizer only sees how many joined, not your name (D-027).')+'</p>';
     h+='<button class="btn" data-act="pjoin">'+L('เข้าร่วม','Join')+'</button><p class="sub" style="text-align:center;font-size:12px">'+L('ไม่ต้องลงแอป ไม่ต้องสมัคร · ','No app, no account · ')+'<span style="text-decoration:underline">'+L('ประกาศความเป็นส่วนตัว','Privacy notice')+'</span></p>';
+    if(PV.resumed)h+='<div class="notice green">'+L('ยินดีต้อนรับกลับ เราจำการเข้าร่วมของคุณไว้','Welcome back. We remembered your join.')+'</div>';
   }else if(PV.step===1){
-    h+='<h3>'+L('คุณอยากกินแนวไหน แล้วโหวตร้านเลย','Pick what you feel like, then vote')+'</h3>'+chips('pcui',CUIS.slice(1),PV.my);
+    var voted=!!(PV.vote||PV.unsure);
+    h+='<div class="row split"><h3>'+L('คุณอยากกินแนวไหน แล้วโหวตร้านเลย','Pick what you feel like, then vote')+'</h3><span class="meta">'+L('ปิดใน ','Closes in ')+'<span class="cd" id="cdP" role="timer">'+mmss(Math.max(0,PV.deadline-Date.now()))+'</span></span></div>'+chips('pcui',CUIS.slice(1),PV.my);
+    if(voted)h+='<div class="notice green" role="status">'+(PV.unsure?L('คุณเลือก "ยังไม่แน่ใจ" นับเป็นงดออกเสียง','You chose "not sure". It counts as abstaining.'):L('โหวตแล้ว','Voted.'))+' '+L('เปลี่ยนได้จนกว่าผู้จัดปิดโหวต ผลจะขึ้นเองเมื่อปิด','You can change it until the organizer closes. The result appears by itself.')+'</div>';
     var t=pvTally();
-    PVG.ids.forEach(function(id){var r=by(R,id);h+='<article class="card"><div class="rhead"><div class="thumb">'+cu(r.c).e+'</div><div><h3>'+esc(nm(r))+'</h3><div class="meta">฿'+r.p+L('/คน','/person')+' · '+dist(r)+'</div></div></div><div class="row"><div class="bar" style="flex:1"><b style="width:'+(t[id]/4*100)+'%"></b></div><span class="meta">'+t[id]+L(' เสียง',' votes')+'</span></div><button class="btn small '+(PV.vote===id?'':'ghost')+'" data-act="pvote" data-v="'+id+'">'+L('โหวตร้านนี้','Vote')+'</button></article>'});
+    PVG.ids.forEach(function(id){var r=by(R,id),on=PV.vote===id;h+='<article class="card"><div class="rhead"><div class="thumb">'+cu(r.c).e+'</div><div><h3>'+esc(nm(r))+'</h3><div class="meta">฿'+r.p+L('/คน','/person')+' · '+dist(r)+'</div></div></div><div class="row"><div class="bar" style="flex:1"><b style="width:'+(t[id]/4*100)+'%"></b></div><span class="meta">'+t[id]+L(' เสียง',' votes')+'</span></div><button class="btn small '+(on?'':'ghost')+'" data-act="pvote" data-v="'+id+'" aria-pressed="'+on+'" aria-label="'+esc(L((on?'คุณโหวต ':'โหวต ')+r.th,(on?'Your vote: ':'Vote for ')+r.en))+'">'+(on?L('คุณโหวตร้านนี้ (เปลี่ยนได้)','Your vote (can change)'):L('โหวตร้านนี้','Vote'))+'</button></article>'});
+    h+='<button class="btn small ghost" data-act="punsure" aria-pressed="'+PV.unsure+'">'+(PV.unsure?L('คุณเลือก: ยังไม่แน่ใจ (งดออกเสียง)','You chose: not sure (abstain)'):L('ยังไม่แน่ใจ / ไม่มีร้านที่กินได้','Not sure / nothing works for me'))+'</button>';
     h+='<p class="sub" style="text-align:center;font-size:12px">'+L('แตะแล้ว '+PV.taps+' ครั้ง','Taps so far: '+PV.taps)+'</p>';
-  }else if(PV.step===2){
-    h+='<div class="state"><div class="big">⏳</div><h3>'+L('โหวตแล้ว รอผู้จัดปิดโหวต','Voted. Waiting for the organizer to close.')+'</h3><p class="sub">'+L('เห็นผลทันทีเมื่อปิด ไม่ต้อง login','You will see the result as soon as it closes. No sign-in.')+'</p></div>';
   }else{
     var r2=by(R,PV.result);
-    h+='<div class="state" style="padding:10px 0 0"><span class="badge green">'+L('กลุ่มได้ร้านแล้ว','Group decided')+'</span></div>'+rCard(r2,0,'<div class="meta">'+travel(r2)+' · '+nm(by(AREAS,'asok'))+'</div>'+(PV.tiebreak?'<div class="notice">'+L('คะแนนเท่ากัน ผู้จัดเลือกให้','Tied. The organizer chose.')+'</div>':''));
-    h+='<a class="btn" data-act="pmap" target="_blank" rel="noopener" href="'+mapUrl(r2,'asok')+'">'+L('เปิดแผนที่','Open in Maps')+' ↗</a><button class="btn ghost" data-act="pshare">'+L('แชร์ผลเข้าแชต','Share result')+'</button>';
-    h+='<div class="card"><h3>'+L('จัดนัดของคุณเอง','Organize your own')+'</h3><p class="sub">'+L('ใช้เวลาไม่ถึง 5 นาที เพื่อนไม่ต้องลงแอป','Under 5 minutes. Friends need no app.')+'</p><button class="btn" data-act="pcta">'+L('จัดนัดของคุณเอง','Create a group')+' →</button></div>';
+    h+='<div class="state" style="padding:10px 0 0"><span class="badge green">'+L('กลุ่มได้ร้านแล้ว','Group decided')+'</span></div>'+rCard(r2,0,'<div class="meta">'+travel(r2)+' · '+nm(by(AREAS,'asok'))+'</div>'+(PV.tiebreak?'<div class="notice">'+L('คะแนนเท่ากัน (จำลอง: เลือกร้านที่รีวิวสูงกว่า จริงผู้จัดเป็นคนเลือก)','Tied (simulated: higher-rated place chosen; in the real app the organizer chooses).')+'</div>':''));
+    h+='<a class="btn" data-act="pmap" target="_blank" rel="noopener" href="'+mapUrl(r2,'asok')+'">'+L('เปิดแผนที่','Open in Maps')+' ↗</a><button class="btn ghost" data-act="pshare">'+L('แชร์ผลเข้าแชต','Share result')+'</button>'+(PV.copy?'<span class="sub" style="text-align:center">'+PV.copy+'</span>':'');
+    h+='<div class="card"><h3>'+L('จัดนัดของคุณเอง','Organize your own')+'</h3><p class="sub">'+L('ถ้าอยากลอง ใช้เวลาไม่ถึง 5 นาที เพื่อนไม่ต้องลงแอป','If you want to try it: under 5 minutes, friends need no app.')+'</p><button class="btn ghost" data-act="pcta">'+L('จัดนัดของคุณเอง','Create a group')+' →</button></div>';
   }
   return h}
 
@@ -438,7 +470,7 @@ function vMe(){
 function renderApp(){
   var body=vOffline()+(S.pov?vPov():S.tab==='kampai'?vKampai():S.tab==='me'?vMe():S.screen==='loading'?vLoading():S.screen==='error'?vError():S.screen==='results'?vResults():S.screen==='done'?vDone():vHome());
   var tabs=[['kampai','🥂','Kampai'],['solo','🍜',L('กินไหน','Eat')],['me','👤',L('ฉัน','Me')]];
-  var el=document.getElementById('phone'),sc=el.querySelector('.screen'),top=sc?sc.scrollTop:0,key=(S.pov?'p'+PV.step:S.tab+S.screen+K.step+(K.noResult?'n':'')+(S.offer.step||'')+(S.inApp?'i':''));
+  var el=document.getElementById('phone'),sc=el.querySelector('.screen'),top=sc?sc.scrollTop:0,key=(S.pov?'p'+PV.step:S.tab+S.screen+K.step+(K.noResult?'n':'')+(S.offer.step||'')+(inApp()?'i':''));
   var act=document.activeElement,keepId=act&&act.id&&(act.id==='kname'||act.id==='pnick')?act.id:null,keepVal=keepId?act.value:null,keepPos=keepId?act.selectionStart:null;
   el.innerHTML='<div class="appbar"><span class="logo">KinNai</span><div class="lang" role="group" aria-label="Language"><button data-act="lang" data-v="th" aria-pressed="'+(P.lang==='th')+'">ไทย</button><button data-act="lang" data-v="en" aria-pressed="'+(P.lang==='en')+'">EN</button></div></div><div class="screen">'+body+'</div>'+(S.pov?'':'<nav class="tabbar">'+tabs.map(function(t){return '<button data-act="tab" data-v="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'><i>'+t[1]+'</i>'+t[2]+'</button>'}).join('')+'</nav>');
   if(el.dataset.key===key)el.querySelector('.screen').scrollTop=top;el.dataset.key=key;
@@ -447,27 +479,28 @@ function renderApp(){
 /* ---------- render: console ---------- */
 function seg(act,items,cur){return '<div class="chips">'+items.map(function(it){return '<button class="chip" data-act="'+act+'" data-v="'+it[0]+'" aria-pressed="'+(cur===it[0])+'">'+it[1]+'</button>'}).join('')+'</div>'}
 function kPanel(){
-  var I=ratio(M.opened,M.groups),A=ratio(M.joined,M.opened),H=ratio(M.newOrg,M.joined),Kv=(I!==null&&A!==null&&H!==null)?I*A*H:null;
-  return '<section class="panel"><h3>ตัวชี้วัด K = I × A × H (ตัวอย่างจาก session นี้)</h3><div class="ktab"><div><b>'+M.groups+'</b><small>กลุ่มที่เริ่ม</small></div><div><b>'+M.opened+'</b><small>เปิดลิงก์ (ไม่ซ้ำ)</small></div><div><b>'+M.joined+'</b><small>เข้าร่วม</small></div><div><b>'+M.newOrg+'</b><small>ผู้จัดใหม่</small></div></div><div class="ktab"><div><b>'+f2(I)+'</b><small>I เปิดลิงก์ต่อกลุ่ม</small></div><div><b>'+f2(A)+'</b><small>A เข้าร่วม ÷ เปิด</small></div><div><b>'+f2(H)+'</b><small>H ผู้จัดใหม่ ÷ เข้าร่วม</small></div><div><b>'+f2(Kv)+'</b><small>K (เป้า ≥ 1.2)</small></div></div><p class="hint">ข้อมูลจำลองเพื่อดูวิธีคำนวณ ไม่ใช่ผลวัด จริงต้องใช้หลายกลุ่ม หลายเครือข่ายที่ไม่ทับซ้อน พร้อมช่วงความเชื่อมั่นและ saturation (ANALYTICS_PLAN §3) กดปุ่ม "จัดนัดของคุณเอง" ในมุมมองเพื่อนเพื่อให้เกิดผู้จัดใหม่</p></section>'}
+  var mg=cnt('g'),mo=cnt('o'),mj=cnt('j'),mn=cnt('n'),I=ratio(mo,mg),A=ratio(mj,mo),H=ratio(mn,mj),Kv=(I!==null&&A!==null&&H!==null)?I*A*H:null;
+  return '<section class="panel"><h3>ตัวชี้วัด K = I × A × H (ตัวอย่างจาก session นี้)</h3><div class="ktab"><div><b>'+mg+'</b><small>กลุ่ม (ไม่ซ้ำ group_id)</small></div><div><b>'+mo+'</b><small>เปิดลิงก์ (ไม่ซ้ำต่อกลุ่ม)</small></div><div><b>'+mj+'</b><small>เข้าร่วม (ไม่ซ้ำ)</small></div><div><b>'+mn+'</b><small>ผู้จัดใหม่ (ไม่ซ้ำอุปกรณ์)</small></div></div><div class="ktab"><div><b>'+f2(I)+'</b><small>I เปิดลิงก์ต่อกลุ่ม</small></div><div><b>'+f2(A)+'</b><small>A เข้าร่วม ÷ เปิด</small></div><div><b>'+f2(H)+'</b><small>H ผู้จัดใหม่ ÷ เข้าร่วม</small></div><div><b>'+f2(Kv)+'</b><small>K (เป้า ≥ 1.2)</small></div></div><p class="hint">ข้อมูลจำลองเพื่อดูวิธีคำนวณ ไม่ใช่ผลวัด จริงต้องใช้หลายกลุ่ม หลายเครือข่ายที่ไม่ทับซ้อน พร้อมช่วงความเชื่อมั่นและ saturation (ANALYTICS_PLAN §3) กดปุ่ม "จัดนัดของคุณเอง" ในมุมมองเพื่อนเพื่อให้เกิดผู้จัดใหม่ (นับไม่ซ้ำตามอุปกรณ์ ผู้จัดคนเดิมสร้างซ้ำไม่เพิ่มตัวเลข)</p></section>'}
 function pwaPanel(){
   var sw=window.__KINNAI_SW||(pwaOn()?'กำลังลงทะเบียน':'ไม่ได้เปิด (ไฟล์นี้ไม่ได้โฮสต์เป็น PWA)');
   return '<section class="panel"><h3>สถานะ PWA (ติดตั้งลงมือถือ)</h3><ul class="plain"><li>โหมด: '+(isStandalone()?'แอปที่ติดตั้งแล้ว (standalone)':'เบราว์เซอร์')+'</li><li>Service worker: '+sw+'</li><li>ปุ่มติดตั้งอัตโนมัติ: '+(IN.deferred?'พร้อม (Android/Chrome)':'ไม่พร้อม (iOS ใช้เมนูแชร์ หรือเบราว์เซอร์ไม่รองรับ)')+'</li><li>ออนไลน์: '+(navigator.onLine?'ใช่':'ไม่')+'</li></ul><p class="hint">ติดตั้งได้เมื่อโฮสต์บน HTTPS เท่านั้น ดู prototype/DEPLOY.md บน iPhone ข้อมูลในแอปที่ติดตั้งแยกจาก Safari</p></section>'}
 function renderConsole(){
   var h='<section class="panel"><h3>Time to Yes</h3><div class="meters"><div class="meter"><small>Kampai (เริ่มที่ "เริ่มโหวต") · เป้า ≤ 5 นาที</small><div class="num" id="grpT">0:00</div><div class="bar green"><b id="grpB" style="width:0"></b></div><small id="grpE">นับจากสร้างกลุ่ม: 0:00</small></div><div class="meter"><small>Solo · เป้า ≤ 30 วินาที (รอง)</small><div class="num" id="soloT">0.0 วิ</div><div class="bar green"><b id="soloB" style="width:0"></b></div></div></div><p class="hint">Group TTY เริ่มเมื่อผู้จัดกด "เริ่มโหวต" และมีตัวนับเวลารวมจากการสร้างกลุ่มเป็น guardrail (A-012) Solo เริ่มเมื่อกำหนดเงื่อนไขเสร็จ การขอ login เกิดหลังตัดสินใจจึงไม่อยู่ในเวลา ค่าที่ได้จากข้อมูลจำลองไม่ใช่หลักฐานยืนยันเป้า</p></section>';
-  h+='<section class="panel"><h3>จำลองสถานการณ์</h3><span class="label">เปิดแอปจาก</span>'+seg('app',[['web','เบราว์เซอร์ปกติ'],['line','LINE in-app browser']],S.inApp?'line':'web')+'<span class="label">ผลการค้นหา (แท็บ กินไหน)</span>'+seg('scn',[['normal','ปกติ'],['slow','เน็ตช้า'],['few','เจอร้านเดียว'],['none','ไม่เจอร้าน'],['error','ระบบค้นหาล่ม']],S.scenario)+'<span class="label">สิทธิ์ตำแหน่ง (แท็บ กินไหน)</span>'+seg('loc',[['granted','อนุญาต'],['denied','ผู้ใช้ปฏิเสธ']],S.loc)+'<span class="label">ทางลัดเวลา (ต้นแบบเท่านั้น)</span><div class="chips"><button class="chip" data-act="povstart">ดูมุมมองเพื่อนที่เปิดลิงก์</button><button class="chip" data-act="skipvote">ข้ามเวลาโหวต 5 นาที</button><button class="chip" data-act="skiptie">ข้ามเวลารอผู้จัด 5 นาที</button><button class="chip" data-act="rstdismiss">ล้างการกด "ไว้ทีหลัง"</button></div></section>';
+  h+='<section class="panel"><h3>จำลองสถานการณ์</h3><span class="label">เปิดแอปจาก</span>'+seg('app',[['web','เบราว์เซอร์ปกติ'],['line','LINE in-app browser']],S.inApp?'line':'web')+'<span class="label">ผลการค้นหา (แท็บ กินไหน)</span>'+seg('scn',[['normal','ปกติ'],['slow','เน็ตช้า'],['few','เจอร้านเดียว'],['none','ไม่เจอร้าน'],['error','ระบบค้นหาล่ม']],S.scenario)+'<span class="label">สิทธิ์ตำแหน่ง (แท็บ กินไหน)</span>'+seg('loc',[['granted','อนุญาต'],['denied','ผู้ใช้ปฏิเสธ']],S.loc)+'<span class="label">ทางลัดเวลา (ต้นแบบเท่านั้น)</span><div class="chips"><button class="chip" data-act="povstart">ดูมุมมองเพื่อนที่เปิดลิงก์</button><button class="chip" data-act="skipvote">ข้ามเวลาโหวต 5 นาที</button><button class="chip" data-act="skiptie">ข้ามเวลารอผู้จัด 5 นาที</button><button class="chip" data-act="pclose">ผู้จัดปิดโหวต (มุมมองเพื่อน)</button><button class="chip" data-act="rstdismiss">ล้างการกด "ไว้ทีหลัง"</button></div></section>';
   h+=kPanel()+pwaPanel();
   h+='<section class="panel"><h3>Requirement ที่ลองแล้วในรอบนี้</h3><ul class="cov">'+REQ.map(function(r){return '<li class="'+(cov[r[0]]?'done':'')+'"><span class="dot"></span><code>'+r[0]+'</code><span class="t">'+r[1]+'</span></li>'}).join('')+'</ul></section>';
   h+='<section class="panel"><h3>Analytics events (จำลอง)</h3><div class="log">'+(log.length?log.map(function(e){return '<span class="d">+'+e.t+'s</span> <span class="n">'+e.n+'</span> <span class="d">'+esc(e.p)+'</span>'}).join('\n'):'<span class="d">ยังไม่มี event เริ่มใช้แอปด้านซ้ายเพื่อดู event ที่จะส่งเข้า PostHog</span>')+'</div></section>';
-  h+='<div class="two"><section class="panel"><h3>Founder ตัดสินแล้ว</h3><ul class="plain"><li>Kampai-first (D-016)</li><li>ผู้ร่วมกลุ่มไม่ต้อง login ผู้จัดและ Solo ขอ login หลังตัดสินใจ ข้ามได้ (D-017)</li><li>เสมอ: ผู้จัดเลือก ถ้าไม่เลือกใน 5 นาทีกลุ่มปิดโดยไม่มีผลและโหวตใหม่ได้ (D-003, D-023)</li><li>ไม่ตอบ = งดออกเสียง (D-004)</li><li>งบเป็นเพดาน (D-002)</li><li>ถอด Plus, Kampai Premium, referral (D-018)</li><li>ใช้ชุดสีเดิมของแอป</li><li>PDPA ตามกฎหมาย (D-005)</li></ul></section><section class="panel"><h3>ยังเปิดอยู่</h3><ul class="plain"><li>Places provider: รอ API key เพื่อทดสอบข้อมูลจริง</li><li>ย่านเปิดตัว และเครือข่ายผู้ทดสอบ</li><li>Supabase region</li><li>จะขออีเมลจาก Apple/Google หรือไม่</li><li>ใช้โลโก้ K + Fork หรือโลโก้เดิม</li></ul></section><section class="panel"><h3>ไม่อยู่ในต้นแบบนี้</h3><ul class="plain"><li>ข้อมูลร้านจริง GPS จริง และ backend</li><li>ลิงก์และ realtime จริง (เพื่อนเป็นข้อมูลจำลอง)</li><li>login จริงกับ Apple และ Google</li><li>การเตือนผู้จัดนอกหน้าจอ (ไม่มี push ใน MVP1)</li><li>Intent Exchange, Workplace, การชำระเงิน</li><li>การแนะนำด้วย LLM</li></ul></section></div>';
+  h+='<div class="two"><section class="panel"><h3>Founder ตัดสินแล้ว</h3><ul class="plain"><li>Kampai-first (D-016)</li><li>ผู้ร่วมกลุ่มไม่ต้อง login ผู้จัดและ Solo ขอ login หลังตัดสินใจ ข้ามได้ (D-017)</li><li>เสมอ: ผู้จัดเลือก ถ้าไม่เลือกใน 5 นาทีกลุ่มปิดโดยไม่มีผลและโหวตใหม่ได้ (D-003, D-023)</li><li>ไม่ตอบ = งดออกเสียง (D-004)</li><li>งบเป็นเพดาน (D-002)</li><li>ถอด Plus, Kampai Premium, referral (D-018)</li><li>คนเข้าทีหลังโหวตจากรายการเดิม ไม่ปิดเองเมื่อเสียงไม่ถึง 2 (D-025)</li><li>เปลี่ยนเสียงได้จนปิด มี "ยังไม่แน่ใจ" (D-026)</li><li>ตัดชื่อเล่นออก ผู้จัดเห็นเฉพาะจำนวน (D-027)</li><li>ฟอนต์ self-host (D-028)</li><li>ใช้ชุดสีเดิมของแอป</li><li>PDPA ตามกฎหมาย (D-005)</li></ul></section><section class="panel"><h3>ยังเปิดอยู่</h3><ul class="plain"><li>Places provider: รอ API key เพื่อทดสอบข้อมูลจริง</li><li>ย่านเปิดตัว และเครือข่ายผู้ทดสอบ</li><li>Supabase region</li><li>จะขออีเมลจาก Apple/Google หรือไม่</li><li>ใช้โลโก้ K + Fork หรือโลโก้เดิม</li><li>Retention ตามประเภทข้อมูล (Q-002 รอที่ปรึกษากฎหมาย)</li></ul></section><section class="panel"><h3>ไม่อยู่ในต้นแบบนี้</h3><ul class="plain"><li>ข้อมูลร้านจริง GPS จริง และ backend</li><li>ลิงก์และ realtime จริง (เพื่อนเป็นข้อมูลจำลอง)</li><li>login จริงกับ Apple และ Google</li><li>การเตือนผู้จัดนอกหน้าจอ (ไม่มี push ใน MVP1)</li><li>Intent Exchange, Workplace, การชำระเงิน</li><li>การแนะนำด้วย LLM</li></ul></section></div>';
   document.getElementById('console').innerHTML=h;tick()}
 function tick(){
   var now=Date.now();
-  if(!S.pov&&K.step===2&&K.deadline&&now>=K.deadline&&!K.closing){
+  if(!S.pov&&K.step===2&&K.deadline&&now>=K.deadline&&!K.closing&&!K.dlWarn){
     if(kVoted()>=2){K.closing=1;cov['GRP-005']=1;kClose('deadline');K.closing=0;render();return}
-    else if(!K.dlWarn){K.dlWarn=true;ev('group_deadline_reached_below_quorum',{voices:kVoted()});render();return}
+    else{K.dlWarn=true;ev('group_deadline_reached_below_quorum',{group_id:gid(),voices:kVoted()});say(L('ถึงเวลาแล้วแต่มีเสียงไม่ถึง 2 กลุ่มจะไม่ปิดเอง','Time is up with fewer than 2 voices. The group will not close by itself.'));render();return}
   }
-  if(K.step===3&&K.tie&&!K.winner&&!K.noResult&&K.tieDeadline&&now>=K.tieDeadline){K.noResult=true;cov['GRP-005']=1;ev('group_closed_no_result',{group_id:'g'+K.run.toFixed(0).slice(-4),reason:'tie_unresolved'});render();return}
+  if(K.step===3&&K.tie&&!K.winner&&!K.noResult&&K.tieDeadline&&now>=K.tieDeadline){K.noResult=true;cov['GRP-005']=1;ev('group_closed_no_result',{group_id:gid(),reason:'tie_unresolved'});say(L('กลุ่มปิดโดยไม่มีผล','Group closed with no result'));render();return}
   var cv=document.getElementById('cdVote');if(cv)cv.textContent=mmss(Math.max(0,K.deadline-now));
+  var cp=document.getElementById('cdP');if(cp&&PV)cp.textContent=mmss(Math.max(0,PV.deadline-now));
   var ct=document.getElementById('cdTie');if(ct)ct.textContent=mmss(Math.max(0,K.tieDeadline-now));
   var a=document.getElementById('soloT');if(!a)return;
   var s=S.decision?S.decision.tty:S.tc?now-S.tc:0,g=K.tty!=null?K.tty:K.t0?now-K.t0:0;
@@ -484,30 +517,29 @@ document.addEventListener('pointerdown',function(){S.down=true;S.downAt=Date.now
 /* ---------- actions ---------- */
 function abandon(){if(S.t0&&!S.decision){ev('session_abandoned',{session:'s'+S.sid,at_screen:S.screen})}}
 function copy(text,done){var ok=L('คัดลอกแล้ว','Copied'),no=L('คัดลอกอัตโนมัติไม่ได้: ','Could not copy automatically: ')+esc(text);try{navigator.clipboard.writeText(text).then(function(){done(ok)},function(){done(no)})}catch(e){done(no)}}
-function gid(){return 'g'+K.run.toFixed(0).slice(-4)}
 var A={
-  lang:function(v){P.lang=v;save()},
+  lang:function(v){P.lang=v;save();document.documentElement.lang=v},
   tab:function(v){S.tab=v;S.confirmDel=false;S.meOffer=false},
   bud:function(v){touch();P.bud=v;save();ev('preference_set',{budget:v})},
   cui:function(v){touch();P.cui=v;save();ev('preference_set',{cuisine:v})},
   rad:function(v){touch();P.rad=+v;save();ev('preference_set',{radius_km:+v})},
   area:function(v){touch();S.area=v;ev('area_selected',{area:v})},
-  go:function(){S.seen=[];search(false);return false},
-  reroll:function(){search(true);return false},
+  go:function(){S.seen=[];S.rerolls=0;search(false);return false},
+  reroll:function(){S.rerolls=(S.rerolls||0)+1;search(true);return false},
   home:function(){S.screen='home'},
   relax:function(){var i=RAD.indexOf(P.rad);if(i<RAD.length-1)P.rad=RAD[i+1];else P.cui='any';if(S.scenario==='none'||S.scenario==='few')S.scenario='normal';save();ev('filters_relaxed',{radius_km:P.rad,cuisine:P.cui});S.seen=[];search(false);return false},
   pick:function(v){
     if(S.decision){ev('decision_confirmed',{ignored:'duplicate',decision_id:S.decision.id});return}
     var tty=Date.now()-S.tc;S.decision={id:'d'+S.sid,rid:+v,tty:tty};S.fb=null;S.fbr=null;S.screen='done';cov['SOLO-003']=1;
     P.hist.unshift({rid:+v,tty:tty});P.hist=P.hist.slice(0,10);save();
-    ev('decision_confirmed',{decision_id:'d'+S.sid,restaurant:+v,time_to_yes_ms:tty,within_target:tty<=30000})},
+    ev('decision_confirmed',{decision_id:'d'+S.sid,restaurant:+v,time_to_yes_ms:tty,rerolls:S.rerolls||0,within_target:tty<=30000})},
   dup:function(){ev('decision_confirmed',{ignored:'duplicate',decision_id:S.decision.id})},
   map:function(){cov['SOLO-004']=1;ev('map_opened',{decision_id:S.decision.id,provider:'google_maps'})},
   fb:function(v){var id=S.decision.rid;S.fb=v;S.fbr=null;cov['SOLO-005']=1;P.liked=P.liked.filter(function(x){return x!==id});P.disliked=P.disliked.filter(function(x){return x!==id});(v==='up'?P.liked:P.disliked).push(id);save();ev('feedback_submitted',{decision_id:S.decision.id,rating:v})},
   fbr:function(v){S.fbr=v;ev('feedback_reason',{decision_id:S.decision.id,reason:v})},
   'new':function(){abandon();S.t0=null;S.tc=null;S.decision=null;S.list=[];S.seen=[];S.screen='home';S.fb=null},
   del1:function(){S.confirmDel=true},del0:function(){S.confirmDel=false},
-  del2:function(){try{localStorage.removeItem(KEY)}catch(e){}var lang=P.lang;P={lang:lang,auth:null,authDismissedAt:null,installDismissed:false,bud:'b2',cui:'any',rad:2,liked:[],disliked:[],hist:[],groups:[]};S.confirmDel=false;ev('account_deleted',{scope:'account,preferences,history,groups'})},
+  del2:function(){try{localStorage.removeItem(KEY)}catch(e){}clearPV();var lang=P.lang;P={lang:lang,auth:null,authDismissedAt:null,installDismissed:false,bud:'b2',cui:'any',rad:2,liked:[],disliked:[],hist:[],groups:[]};S.confirmDel=false;ev('account_deleted',{scope:'account,preferences,history,groups'})},
   /* login offer */
   offerauth:function(v){S.offer={step:v,msg:null};ev('auth_method_selected',{method:v})},
   authok:function(){var m=S.offer.step;P.auth={ids:[m]};S.offer={step:null,msg:null};S.justSaved=true;S.meOffer=false;cov['AUTH-001']=1;save();ev('auth_completed',{method:m,is_new_user:true,taps:2})},
@@ -527,30 +559,35 @@ var A={
   app:function(v){S.inApp=(v==='line');ev('sim_open_from',{in_app_browser:S.inApp})},
   /* organizer */
   kbud:function(v){K.bud=v},karea:function(v){K.area=v},
-  kcreate:function(){K.step=1;K.tc0=Date.now();M.groups++;if(K.src)M.newOrg++;cov['ANL-002']=1;ev('group_created',{group_id:gid(),budget:K.bud,area:K.area,source_group_id:K.src,organizer_logged_in:!!P.auth});kJoin()},
-  kcopy:function(){copy('kinnai.example/k/7QF2',function(m){K.copy=m;render()});ev('group_invite_shared',{group_id:gid(),channel:'copy_link'})},
-  kshare:function(){var done=function(m){K.copy=m;render()};if(navigator.share){navigator.share({title:K.name,url:'https://kinnai.example/k/7QF2'}).then(function(){done(L('แชร์แล้ว','Shared'))},function(){done(L('ยกเลิกการแชร์','Share cancelled'))});ev('group_invite_shared',{group_id:gid(),channel:'web_share'})}else{copy('kinnai.example/k/7QF2',done);ev('group_invite_shared',{group_id:gid(),channel:'copy_link'})}},
-  kstart:function(){K.copy=null;K.t0=Date.now();K.deadline=K.t0+FIVE;K.short=kShort();K.step=2;K.votes={};K.mine=null;K.dlWarn=false;ev('group_decision_start',{group_id:gid(),members:kMembers()});ev('group_shortlist_shown',{group_id:gid(),count:K.short.length,latency_ms:420});kSchedule()},
+  kcreate:function(){K.step=1;K.tc0=Date.now();mk('g',gid());if(K.src)mk('n',did());cov['ANL-002']=1;ev('group_created',{group_id:gid(),budget:K.bud,area:K.area,source_group_id:K.src,organizer_logged_in:!!P.auth});kJoin()},
+  kcopy:function(){copy(L('มาโหวตร้านกินกัน: ','Vote on where to eat: ')+'https://kinnai.example/k/7QF2',function(m){K.copy=m;render()});ev('group_invite_shared',{group_id:gid(),channel:'copy_link'})},
+  kshare:function(){var done=function(m){K.copy=m;render()};var o=shareOut(L('มาโหวตร้านกินกัน: ','Vote on where to eat: ')+K.name+'\nhttps://kinnai.example/k/7QF2',K.name,'invite',gid(),done);ev('group_invite_shared',o)},
+  kstart:function(){K.copy=null;K.t0=Date.now();K.deadline=K.t0+FIVE;K.short=kShort();K.step=2;K.votes={};K.mine=null;K.unsure=false;K.late=0;K.startOpened=K.opened;K.fitN=K.answered+1;K.dlWarn=false;ev('group_decision_start',{group_id:gid(),members:kMembers(),late_join_policy:'locked_list'});ev('group_shortlist_shown',{group_id:gid(),count:K.short.length,latency_ms:420});kSchedule()},
   kmy:function(v){var i=K.my.indexOf(v);if(i>=0)K.my.splice(i,1);else K.my.push(v)},
-  kvote:function(v){var ch=!!K.mine;K.mine=+v;ev('group_vote_cast',{group_id:gid(),member:'organizer',is_change:ch})},
+  kvote:function(v){var ch=!!(K.mine||K.unsure);K.mine=+v;K.unsure=false;ev('group_vote_cast',{group_id:gid(),member_pseudo_id:'organizer',is_change:ch})},
+  kunsure:function(){var ch=!!(K.mine||K.unsure);K.mine=null;K.unsure=true;ev('group_vote_cast',{group_id:gid(),member_pseudo_id:'organizer',choice:'unsure',is_change:ch})},
+  kext:function(){K.deadline=Date.now()+FIVE;K.dlWarn=false;ev('group_deadline_extended',{group_id:gid(),by:'organizer',minutes:5})},
   kclose:function(){if(kVoted()<2)return;kClose('organizer')},
-  kpick:function(v){K.winner=+v;K.tieDeadline=null;ev('group_tie_broken',{group_id:gid(),by:'organizer'})},
-  kback:function(){K.step=2;K.votes={};K.mine=null;K.winner=null;K.tie=false;K.noResult=false;K.dlWarn=false;K.remind=false;K.tieDeadline=null;K.deadline=Date.now()+FIVE;K.run=K.run;ev('group_vote_restarted',{group_id:gid()});kSchedule()},
-  kconfirm:function(){var n=Date.now();K.tty=n-K.t0;K.e2e=n-K.tc0;K.step=4;cov['GRP-002']=1;P.groups.unshift({name:K.name,rid:K.winner,tty:K.tty});P.groups=P.groups.slice(0,10);save();ev('group_decision_confirmed',{group_id:gid(),time_to_yes_ms:K.tty,within_5min:K.tty<=FIVE,abstained:K.abst,tie_broken_by_organizer:K.tie})},
-  kmap:function(){cov['SOLO-004']=1;ev('map_opened',{group_id:gid(),provider:'google_maps'})},
-  kcopy2:function(){var w=by(R,K.winner);cov['GRP-004']=1;ev('group_result_shared',{group_id:gid(),channel:'copy'});copy(K.name+' → '+nm(w)+' ('+nm(by(AREAS,K.area))+') ฿'+w.p+L('/คน','/person'),function(m){K.copy=m;render()})},
-  kreset:function(){if(K.step<4)ev('group_cancelled',{group_id:gid(),at_step:K.step,elapsed_ms:K.t0?Date.now()-K.t0:0});S.fromPov=false;K=newK()},
+  kpick:function(v){K.winner=+v;K.tieDeadline=null;ev('group_tie_broken',{group_id:gid(),by:'organizer'});A.kconfirm()},
+  kback:function(){K.step=2;K.votes={};K.mine=null;K.unsure=false;K.winner=null;K.tie=false;K.noResult=false;K.dlWarn=false;K.remind=false;K.tieDeadline=null;K.deadline=Date.now()+FIVE;K.run=K.run;ev('group_vote_restarted',{group_id:gid()});kSchedule()},
+  kconfirm:function(){var n=Date.now();K.confirmCancel=false;K.tty=n-K.t0;K.e2e=n-K.tc0;K.step=4;cov['GRP-002']=1;P.groups.unshift({name:K.name,rid:K.winner,tty:K.tty});P.groups=P.groups.slice(0,10);save();ev('group_decision_confirmed',{group_id:gid(),decision_id:'gd'+gid(),time_to_yes_ms:K.tty,within_5min:K.tty<=FIVE,abstained:K.abst,tie_broken_by_organizer:K.tie})},
+  kmap:function(){cov['SOLO-004']=1;ev('map_opened',{group_id:gid(),decision_id:'gd'+gid(),provider:'google_maps'})},
+  kcopy2:function(){var w=by(R,K.winner);cov['GRP-004']=1;var o=shareOut(resultText(K.name,w,K.area),K.name,'result',gid(),function(m){K.copy=m;render()});ev('group_result_shared',{group_id:gid(),decision_id:'gd'+gid(),channel:o.channel})},
+  kreset:function(){if(K.step<4&&!K.confirmCancel){K.confirmCancel=true;return}if(K.step<4)ev('group_cancelled',{group_id:gid(),at_step:K.step,elapsed_ms:K.t0?Date.now()-K.t0:0});S.fromPov=false;K=newK()},
+  kkeep:function(){K.confirmCancel=false},
   skipvote:function(){if(K.step===2)K.deadline=Date.now()-1},
   skiptie:function(){if(K.step===3&&K.tie&&!K.winner)K.tieDeadline=Date.now()-1},
   /* participant view */
-  povstart:function(){if(S.pov)return;S.pov=true;PV=newPV();M.groups++;M.opened++;ev('group_link_opened',{group_id:'g_pov',member_pseudo_id:'me',is_new_pseudo_id:true,in_app_browser:S.inApp});M.dirty=1},
-  pexit:function(){S.pov=false;PV=null},
-  pjoin:function(){var n=document.getElementById('pnick');PV.nick=n?n.value:'';PV.step=1;PV.taps++;M.joined++;cov['GRP-003']=1;ev('group_joined',{group_id:'g_pov',member_pseudo_id:'me',has_nickname:!!PV.nick});M.dirty=1},
-  pcui:function(v){var i=PV.my.indexOf(v);if(i>=0)PV.my.splice(i,1);else if(PV.my.length<2)PV.my.push(v);PV.taps++},
-  pvote:function(v){PV.vote=+v;PV.taps++;ev('group_preference_set',{group_id:'g_pov',cuisine_count:PV.my.length});ev('group_vote_cast',{group_id:'g_pov',member_pseudo_id:'me',is_change:false,taps_since_open:PV.taps});PV.step=2;var run=PV.run;setTimeout(function(){if(!S.pov||!PV||PV.run!==run)return;var t=pvTally(),max=-1,tied=[];PVG.ids.forEach(function(id){if(t[id]>max){max=t[id];tied=[id]}else if(t[id]===max)tied.push(id)});PV.tiebreak=tied.length>1;tied.sort(function(a,b){return by(R,b).s-by(R,a).s});PV.result=tied[0];PV.step=3;ev('group_decision_confirmed',{group_id:'g_pov',viewer:'participant'});render()},2500);M.dirty=1},
-  pmap:function(){ev('map_opened',{group_id:'g_pov',provider:'google_maps'})},
-  pshare:function(){cov['GRP-004']=1;ev('group_result_shared',{group_id:'g_pov',channel:'copy'});copy('kinnai.example/k/7QF2',function(){})},
-  pcta:function(){cov['GRP-004']=1;M.cta++;ev('group_cta_create_clicked',{group_id:'g_pov',source_group_id:'g_pov'});S.pov=false;PV=null;S.fromPov=true;S.tab='kampai';K=newK();M.dirty=1}
+  povstart:function(){if(S.pov)return;S.pov=true;var sv=loadPV();PV=newPV();if(sv){PV.step=sv.step;PV.my=sv.my||[];PV.vote=sv.vote;PV.unsure=!!sv.unsure;PV.result=sv.result;PV.tiebreak=!!sv.tiebreak;PV.deadline=sv.deadline;PV.resumed=true;if(PV.step===1)pvArm()}mk('g','g_pov');mk('o','g_pov:me');ev('group_link_opened',{group_id:'g_pov',member_pseudo_id:'me',is_new_pseudo_id:!sv,is_existing_kinnai_user:!!P.auth,in_app_browser:inApp()});M.dirty=1},
+  pexit:function(){if(PV)clearTimeout(PV.ct);S.pov=false;PV=null},
+  pjoin:function(){PV.step=1;PV.taps++;mk('j','g_pov:me');cov['GRP-003']=1;ev('group_joined',{group_id:'g_pov',member_pseudo_id:'me'});savePV();M.dirty=1},
+  pcui:function(v){var i=PV.my.indexOf(v);if(i>=0)PV.my.splice(i,1);else if(PV.my.length<2)PV.my.push(v);PV.taps++;savePV()},
+  pvote:function(v){var ch=!!(PV.vote||PV.unsure);PV.vote=+v;PV.unsure=false;PV.taps++;if(!ch)ev('group_preference_set',{group_id:'g_pov',member_pseudo_id:'me',cuisine_count:PV.my.length});ev('group_vote_cast',{group_id:'g_pov',member_pseudo_id:'me',is_change:ch,taps_since_open:PV.taps});pvArm();savePV();M.dirty=1},
+  punsure:function(){var ch=!!(PV.vote||PV.unsure);PV.vote=null;PV.unsure=true;PV.taps++;ev('group_vote_cast',{group_id:'g_pov',member_pseudo_id:'me',choice:'unsure',is_change:ch,taps_since_open:PV.taps});pvArm();savePV();M.dirty=1},
+  pclose:function(){if(S.pov&&PV&&PV.step===1)pvClose();return false},
+  pmap:function(){ev('map_opened',{group_id:'g_pov',decision_id:'gd_pov',provider:'google_maps'})},
+  pshare:function(){cov['GRP-004']=1;var o=shareOut(resultText(PVG.name,by(R,PV.result),'asok'),PVG.name,'result','g_pov',function(m){PV.copy=m;render()});ev('group_result_shared',{group_id:'g_pov',decision_id:'gd_pov',channel:o.channel})},
+  pcta:function(){cov['GRP-004']=1;M.cta++;ev('group_cta_create_clicked',{group_id:'g_pov',source_group_id:'g_pov'});ev('group_participant_left',{group_id:'g_pov',reason:'create_own'});clearTimeout(PV.ct);clearPV();S.pov=false;PV=null;S.fromPov=true;S.tab='kampai';K=newK();M.dirty=1}
 };
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
@@ -565,6 +602,7 @@ window.addEventListener('online',render);
 window.addEventListener('offline',function(){ev('went_offline');render()});
 window.addEventListener('kinnai-sw',renderConsole);
 window.addEventListener('resize',setMode);
+document.documentElement.lang=P.lang;
 if(isStandalone()){cov['PWA-001']=1;ev('app_opened_standalone')}
 setInterval(tick,100);
 render();
